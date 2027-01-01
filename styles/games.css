@@ -2228,3 +2228,139 @@
     right: 8px;
   }
 }
+
+/* =========================================================
+ * TABLET (768px+) — ゲーム画面を大きく、横幅いっぱいに
+ * ========================================================= */
+@media (min-width: 768px) {
+  .game-hud { padding: 12px 22px; gap: 12px; }
+  .hud-back-btn { min-height: 56px; padding: 8px 22px; font-size: 18px; }
+  .hud-game-title { font-size: 28px; }
+  .hud-diff-tag { font-size: 15px; padding: 4px 14px; }
+  .hud-stats { gap: 10px; }
+  .hud-pill { font-size: 18px; padding: 8px 18px; }
+  .game-content { padding: 16px 24px 18px; }
+  .mg-layout { max-width: none; gap: 14px; }
+  .question-banner { padding: 14px 26px; border-radius: 24px; }
+  .question-banner-main { font-size: 30px; }
+  .question-banner-sub { font-size: 17px; margin-top: 4px; }
+  .mg-stage { padding: 20px; gap: 14px; border-radius: 30px; }
+  .mg-feedback { min-height: 38px; font-size: 22px; padding: 4px 18px; }
+  .mg-choice-tray { gap: 14px; padding: 14px 16px; border-radius: 26px; }
+  .navian-choice-btn { width: clamp(104px, 12vw, 140px); height: clamp(104px, 12vw, 140px); border-radius: 24px; padding: 8px; }
+  .observe-controls { max-width: 760px; gap: 14px; }
+  .observe-bar-wrap { height: 22px; }
+  .pill-action-btn { min-height: 56px; padding: 8px 24px; font-size: 18px; }
+  .curtain-text { font-size: 38px; padding: 20px 42px; border-radius: 30px; }
+
+  .lineup-dots { gap: 12px; }
+  .lineup-dot { width: 40px; height: 40px; font-size: 17px; }
+  .lineup-spotlight { min-height: 190px; }
+  .lineup-order-badge { font-size: 18px; padding: 4px 20px; }
+  .lineup-spotlight-img { width: clamp(180px, 30vh, 270px); height: clamp(180px, 30vh, 270px); }
+  .lineup-answer-strip { gap: 12px; }
+  .lineup-slot { width: clamp(88px, 10.5vw, 122px); height: clamp(88px, 10.5vw, 122px); }
+  .lineup-slot-num { width: 30px; height: 30px; font-size: 15px; }
+
+  .hide-arena { gap: 18px; }
+  .hide-navian-card { width: clamp(124px, 15.5vw, 182px); height: clamp(124px, 15.5vw, 182px); padding: 8px; }
+  .missing-q { font-size: 56px; }
+
+  .pattern-seq-row { gap: 14px; }
+  .pattern-cell { width: clamp(104px, 13.5vw, 158px); height: clamp(104px, 13.5vw, 158px); padding: 8px; }
+  .pattern-q-mark { font-size: 56px; }
+
+  .odd-grid { gap: 20px; max-width: 860px; }
+  .odd-grid.count-6 { max-width: 1000px; }
+  .odd-card-btn { max-height: 228px; padding: 14px; }
+
+  .podium-stage { padding: 14px 20px; gap: 10px; }
+  .podium-arena { max-width: 1000px; }
+  .podium-col { max-width: 192px; }
+  .podium-figure-box { max-height: clamp(96px, 16vh, 142px); }
+  .podium-placed-name { font-size: 15px; }
+  .podium-empty-mark { font-size: 17px; }
+  .podium-medal { font-size: 26px; }
+  .podium-rank-label { font-size: 22px; }
+  .podium-clues { max-width: 1020px; gap: 12px; }
+  .podium-clues.count-2 { max-width: 900px; }
+  .podium-clue-card { padding: 10px 16px; gap: 12px; }
+  .podium-clue-num { width: 36px; height: 36px; font-size: 17px; }
+  .podium-clue-body { font-size: 19px; }
+  .podium-clue-icon { width: 34px; height: 34px; }
+  .podium-clue-name { font-size: 17px; }
+  .podium-tray-bar { padding: 12px 16px; gap: 14px; }
+  .podium-candidates { gap: 12px; }
+  .podium-candidate-btn { min-width: clamp(104px, 12vw, 140px); min-height: clamp(92px, 10.5vw, 112px); }
+  .podium-candidate-img { width: clamp(58px, 7vw, 74px); height: clamp(58px, 7vw, 74px); }
+  .podium-candidate-name { font-size: 15px; }
+  .podium-reset-btn { min-height: 60px; padding: 10px 22px; font-size: 18px; }
+  .podium-check-btn { min-height: 62px; padding: 10px 30px; font-size: 21px; }
+
+  .changed-grid { gap: 18px; max-width: 780px; }
+  .changed-grid.slots-6 { max-width: 940px; }
+  .changed-grid.slots-8 { max-width: 1060px; }
+  .changed-cell { max-height: 212px; padding: 12px; }
+
+  .mg-layout.mg-search { max-width: none; gap: 12px; }
+  .search-header-bar { padding: 12px 20px; }
+  .search-prompt-main { font-size: 28px; }
+  .search-counter-box { padding: 6px 18px; }
+  .search-counter-text { font-size: 18px; }
+  .search-pip { width: 30px; height: 30px; font-size: 16px; }
+  .search-found-badge { width: 40px; height: 40px; font-size: 21px; }
+  .search-zoom-btn { min-height: 56px; padding: 8px 20px; font-size: 16px; }
+  .search-drag-hint { font-size: 16px; padding: 8px 20px; }
+  .search-theme-pill { font-size: 16px; padding: 7px 20px; }
+  .search-feedback-toast { font-size: 20px; padding: 10px 24px; }
+  .search-minimap { width: 192px; height: 112px; }
+
+  .posgrid-board { max-width: 720px; }
+  .posgrid-board.cols-4 { max-width: 880px; }
+  .posgrid-cell { max-height: 176px; padding: 10px; }
+  .posgrid-cell-dot { width: 20px; height: 20px; }
+
+  .silhouette-spotlight-card { padding: 24px 40px; }
+  .silhouette-main-img { width: clamp(200px, 34vh, 300px); height: clamp(200px, 34vh, 300px); }
+  .silhouette-name-pill { font-size: 21px; padding: 6px 24px; }
+
+  .rhythm-stage { padding: 14px 20px; }
+  .rhythm-beat-lamp { font-size: 17px; padding: 6px 18px; }
+  .rhythm-beat-heart { font-size: 22px; }
+  .rhythm-lamp { width: 40px; height: 40px; font-size: 17px; }
+  .rhythm-replay-btn { min-height: 52px; padding: 6px 20px; font-size: 17px; }
+  .rhythm-dance-arena { min-height: 200px; }
+  .rhythm-beat-ring { width: clamp(200px, 36vh, 300px); height: clamp(200px, 36vh, 300px); }
+  .rhythm-action-bubble { font-size: 25px; padding: 5px 24px; }
+  .rhythm-dancer-img { width: clamp(164px, 30vh, 252px); height: clamp(164px, 30vh, 252px); }
+  .rhythm-floor-shadow { width: 140px; height: 22px; }
+  .rhythm-controls { padding: 12px 16px; }
+  .rhythm-step-btn { min-height: 96px; padding: 10px 6px; }
+  .rhythm-step-icon { font-size: 40px; }
+  .rhythm-step-label { font-size: 21px; }
+
+  .tf-display-wrap { min-height: 230px; }
+  .tf-navian-box { width: clamp(214px, 36vh, 308px); height: clamp(214px, 36vh, 308px); }
+  .tf-navian-box.is-mini { width: clamp(152px, 26vh, 212px); height: clamp(152px, 26vh, 212px); }
+  .tf-choice-tray { padding: 12px 16px; }
+  .tf-part-btn { min-width: 134px; min-height: 80px; padding: 10px 24px; font-size: 21px; }
+  .tf-part-icon { font-size: 31px; }
+  .tf-compare-tag { font-size: 17px; padding: 4px 18px; }
+  .tf-compare-arrow { font-size: 40px; }
+
+  .result-screen { padding: 24px; align-items: flex-start; }
+  .result-card { max-width: 880px; padding: 28px 36px; border-radius: 34px; margin: auto; }
+  .result-badge-top { font-size: 18px; padding: 6px 20px; }
+  .result-headline { font-size: 42px; }
+  .result-stat { padding: 14px 6px; }
+  .result-stat-label { font-size: 16px; }
+  .result-stat-val { font-size: 29px; }
+  .calm-bonus-pill { font-size: 17px; padding: 7px 18px; }
+  .result-discovery-box { padding: 14px; }
+  .result-discovery-title { font-size: 18px; }
+  .result-discovery-chip { font-size: 16px; padding: 5px 16px 5px 7px; }
+  .result-discovery-img { width: 42px; height: 42px; }
+  .result-new-badge { font-size: 17px; padding: 6px 18px; }
+  .btn-suggest { font-size: 18px; padding: 10px 24px; }
+  .diff-suggest-done { font-size: 18px; }
+}
