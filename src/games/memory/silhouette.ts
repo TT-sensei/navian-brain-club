@@ -78,9 +78,7 @@ export const silhouetteGame: MinigameModule = {
       const choices = ctx.rng.shuffle([target, ...distractors]);
       choices.forEach((n) => ctx.onNavianSeen(n.id));
 
-      // Optional subtle playful rotation/flip on MASTER
-      const angle = cfg.rotated ? ctx.rng.pick([-16, -10, 10, 16]) : 0;
-      const flipX = cfg.rotated && ctx.rng.next() < 0.45 ? -1 : 1;
+      // わかりやすさ重視: かげを回したり反転したりしない（そのままの向きで出す）
 
       let answered = false;
       let hadMistake = false;
@@ -91,7 +89,7 @@ export const silhouetteGame: MinigameModule = {
 
       const banner = createBanner(
         'この シルエットは だれかな？',
-        'かたち・ツノ・はねを よく みて えらんでね！',
+        'かげを よく みて えらんでね！',
       );
       root.appendChild(banner);
 
@@ -105,9 +103,6 @@ export const silhouetteGame: MinigameModule = {
         silhouette: true,
         className: 'silhouette-main-img',
       });
-      if (angle !== 0 || flipX !== 1) {
-        silImg.style.transform = `scaleX(${flipX}) rotate(${angle}deg)`;
-      }
       card.appendChild(silImg);
 
       const revealName = document.createElement('div');
@@ -183,7 +178,7 @@ export const silhouetteGame: MinigameModule = {
             btn.classList.remove('anim-shake');
             void btn.offsetWidth;
             btn.classList.add('anim-shake');
-            feedbackEl.textContent = 'おしい！ ツノや はねの かたちを よく みてね！';
+            feedbackEl.textContent = 'おしい！ かげと よく くらべてね！';
             feedbackEl.className = 'mg-feedback is-try';
           }
         });

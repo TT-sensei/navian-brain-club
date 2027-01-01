@@ -17,7 +17,7 @@ import {
 /**
  * FIND 04: へんしんナビアン (transform)
  * 飾り（SVG等）を足して変化を作るのではなく、同じ系統の進化前後の
- * 絵そのものの違い（はねがはえた／いろがかわった／ツノがふえた等）を当てる。
+ * 絵そのものの違いのうち、はっきり分かる変化だけを当てる。
  * 選択肢は、絵を見て記録した EVOLUTION_CHANGES の changed（実際に変わった部分）と
  * unchanged（変わっていないことが絵で分かる部分）から作る。
  * 予備知識ゼロ・画像だけで判断できる形にするため、「しんか」等の言葉は使わない。
@@ -29,19 +29,26 @@ interface TagDef {
   desc: string;
 }
 
-const TAG_DEFS: Record<EvolutionChangeTag, TagDef> = {
+/**
+ * わかりやすさ重視: 選択肢は絵を見てはっきり分かる変化だけに絞る。
+ * 見て迷うような細かい変化は、正解にも選択肢にも使わない。
+ */
+const CLEAR_TAGS: readonly EvolutionChangeTag[] = [
+  'wings-grew',
+  'color-changed',
+  'horns-grew',
+  'tail-longer',
+  'flower-more',
+  'head-decor',
+];
+
+const TAG_DEFS: Partial<Record<EvolutionChangeTag, TagDef>> = {
   'wings-grew': { label: 'はねがはえた', icon: '🦋', desc: 'せなかに はねが はえたよ！' },
-  'wings-bigger': { label: 'はねがおおきくなった', icon: '🪽', desc: 'はねが おおきく なったよ！' },
   'color-changed': { label: 'いろがかわった', icon: '🎨', desc: 'からだの いろが かわったよ！' },
-  'pattern-changed': { label: 'もようがかわった', icon: '🌟', desc: 'もようが かわったよ！' },
   'horns-grew': { label: 'ツノがふえた', icon: '👑', desc: 'あたまの ツノが ふえたよ！' },
-  'horns-bigger': { label: 'ツノがおおきくなった', icon: '🦄', desc: 'ツノが おおきく なったよ！' },
   'tail-longer': { label: 'しっぽがながくなった', icon: '〰️', desc: 'しっぽが ながく なったよ！' },
-  'ears-bigger': { label: 'みみがおおきくなった', icon: '👂', desc: 'みみが おおきく なったよ！' },
   'head-decor': { label: 'あたまのかざりがふえた', icon: '🎀', desc: 'あたまの かざりが ふえたよ！' },
-  'decor-more': { label: 'かざりがふえた', icon: '✨', desc: 'かざりが ふえて きらきらに なったよ！' },
   'flower-more': { label: 'はながふえた', icon: '🌸', desc: 'はなが ふえたよ！' },
-  bigger: { label: 'からだがおおきくなった', icon: '📏', desc: 'からだが おおきく なったよ！' },
 };
 
 function renderNavianStage(navian: NavianCharacter, extraClass = ''): HTMLElement {
@@ -56,7 +63,17 @@ export const transformGame: MinigameModule = {
   mount(ctx: MinigameContext) {
     const timers = new TimerBag();
     const cfg = DIFFICULTY_CONFIGS[ctx.difficulty].transform;
-    const families = getFamilies().filter((f) => EVOLUTION_CHANGES[f[0].id]);
+    // はっきり分かる変化がある段階だけを出題する
+    const clearStages = (family: ReturnType<typeof getFamilies>[number]): number[] => {
+      const info = EVOLUTION_CHANGES[family[0].id];
+      if (!info) return [];
+      return [0, 1].filter((stage) => {
+        const changedClear = info[stage].changed.filter((t) => CLEAR_TAGS.includes(t));
+        const unchangedClear = info[stage].unchanged.filter((t) => CLEAR_TAGS.includes(t));
+        return changedClear.length >= 1 && unchangedClear.length >= 2;
+      });
+    };
+    const families = getFamilies().filter((f) => clearStages(f).length > 0);
 
     let round = 0;
     let correctCount = 0;
@@ -73,7 +90,7 @@ export const transformGame: MinigameModule = {
       let family = ctx.rng.pick(families);
       for (let i = 0; i < 6 && family[0].id === lastFamilyId; i++) family = ctx.rng.pick(families);
       lastFamilyId = family[0].id;
-      const stage = ctx.rng.next() < 0.5 ? 0 : 1;
+      const stage = ctx.rng.pick(clearStages(family));
       const beforeNavian = family[stage];
       const afterNavian = family[stage + 1];
       const info = EVOLUTION_CHANGES[family[0].id][stage];
@@ -81,15 +98,15 @@ export const transformGame: MinigameModule = {
       ctx.onNavianSeen(beforeNavian.id);
       ctx.onNavianSeen(afterNavian.id);
 
-      // 正解は実際に変わった部分から、難易度の数だけ
+      // 正解は、はっきり分かる変化から1つだけ
       const changedTags = ctx.rng.sample(
-        info.changed,
-        Math.min(cfg.changeCount, info.changed.length),
+        info.changed.filter((t) => CLEAR_TAGS.includes(t)),
+        1,
       );
       const changedSet = new Set<EvolutionChangeTag>(changedTags);
       // 不正解は「変わっていないことが絵で分かる部分」だけから
       const distractors = ctx.rng.sample(
-        info.unchanged,
+        info.unchanged.filter((t) => CLEAR_TAGS.includes(t)),
         Math.max(0, cfg.choiceCount - changedTags.length),
       );
       const choiceTags = ctx.rng.shuffle([...changedTags, ...distractors]);
@@ -105,7 +122,7 @@ export const transformGame: MinigameModule = {
 
       const banner = createBanner(
         'この ナビアンを よく おぼえてね！',
-        'はね・いろ・ツノ・もよう・かざりを しっかり みておこう',
+        'すがたを しっかり みておこう',
       );
       root.appendChild(banner);
 
@@ -150,7 +167,7 @@ export const transformGame: MinigameModule = {
       tray.className = 'tf-choice-tray hidden';
 
       for (const tag of choiceTags) {
-        const def = TAG_DEFS[tag];
+        const def = TAG_DEFS[tag]!;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tf-part-btn';
@@ -213,7 +230,7 @@ export const transformGame: MinigameModule = {
               compare.appendChild(afterCol);
               displayWrap.appendChild(compare);
 
-              const names = changedTags.map((t) => TAG_DEFS[t].label).join('・');
+              const names = changedTags.map((t) => TAG_DEFS[t]!.label).join('・');
               feedbackEl.textContent = `せいかい！ ${names}！`;
               feedbackEl.className = 'mg-feedback is-good';
 

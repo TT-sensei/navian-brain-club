@@ -988,6 +988,13 @@
   flex: 1 1 220px;
 }
 
+.search-sample-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
 .search-prompt-main {
   font-size: clamp(15px, 2.1vw, 21px);
   font-weight: 800;
@@ -2260,6 +2267,7 @@
   .mg-layout.mg-search { max-width: none; gap: 12px; }
   .search-header-bar { padding: 12px 20px; }
   .search-prompt-main { font-size: 28px; }
+  .search-sample-img { width: 72px; height: 72px; }
   .search-counter-box { padding: 6px 18px; }
   .search-counter-text { font-size: 18px; }
   .search-pip { width: 30px; height: 30px; font-size: 16px; }

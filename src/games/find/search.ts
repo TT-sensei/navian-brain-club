@@ -1,115 +1,7 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
-import {
-  COLOR_LABELS,
-  createNavianImg,
-  getAllNavians,
-  PATTERN_LABELS,
-  SHAPE_LABELS,
-  SIZE_LABELS,
-} from '../../data/navian-data';
+import { createNavianImg, getAllNavians, getFamilyId } from '../../data/navian-data';
 import type { NavianCharacter } from '../../types';
 import { spawnSparkles, TimerBag, type MinigameContext, type MinigameModule } from '../base';
-
-interface SearchPrompt {
-  promptText: string;
-  test: (n: NavianCharacter) => boolean;
-}
-
-const SIMPLE_PROMPTS: readonly SearchPrompt[] = [
-  { promptText: 'はねのある ナビアン', test: (n) => n.features.hasWings },
-  { promptText: 'はねのない ナビアン', test: (n) => !n.features.hasWings },
-  { promptText: 'ツノが 2ほんある ナビアン', test: (n) => n.features.hornCount === 2 },
-  { promptText: 'ツノが 1ぽんある ナビアン', test: (n) => n.features.hornCount === 1 },
-  { promptText: `${SHAPE_LABELS.round}の ナビアン`, test: (n) => n.features.shape === 'round' },
-  { promptText: `${SHAPE_LABELS.triangle}の ナビアン`, test: (n) => n.features.shape === 'triangle' },
-  { promptText: `${SHAPE_LABELS.star}の ナビアン`, test: (n) => n.features.shape === 'star' },
-  { promptText: `${PATTERN_LABELS.stripes}の ナビアン`, test: (n) => n.features.pattern === 'stripes' },
-  { promptText: `${PATTERN_LABELS.spots}の ナビアン`, test: (n) => n.features.pattern === 'spots' },
-  { promptText: `${PATTERN_LABELS.star}の ナビアン`, test: (n) => n.features.pattern === 'star' },
-  { promptText: `${COLOR_LABELS.red} ナビアン`, test: (n) => n.features.color === 'red' },
-  { promptText: `${COLOR_LABELS.blue} ナビアン`, test: (n) => n.features.color === 'blue' },
-  { promptText: `${COLOR_LABELS.green} ナビアン`, test: (n) => n.features.color === 'green' },
-  { promptText: `${COLOR_LABELS.yellow} ナビアン`, test: (n) => n.features.color === 'yellow' },
-  { promptText: `${COLOR_LABELS.purple} ナビアン`, test: (n) => n.features.color === 'purple' },
-  { promptText: `${COLOR_LABELS.pink} ナビアン`, test: (n) => n.features.color === 'pink' },
-  { promptText: `${COLOR_LABELS.white} ナビアン`, test: (n) => n.features.color === 'white' },
-  { promptText: `${SHAPE_LABELS.square}の ナビアン`, test: (n) => n.features.shape === 'square' },
-  { promptText: 'ツノのない ナビアン', test: (n) => n.features.hornCount === 0 },
-  { promptText: `${PATTERN_LABELS.plain}の ナビアン`, test: (n) => n.features.pattern === 'plain' },
-  { promptText: `${SIZE_LABELS.large} ナビアン`, test: (n) => n.features.size === 'large' },
-  { promptText: `${SIZE_LABELS.small} ナビアン`, test: (n) => n.features.size === 'small' },
-];
-
-const COMPOUND_PROMPTS: readonly SearchPrompt[] = [
-  {
-    promptText: 'はねがあって、ツノがない ナビアン',
-    test: (n) => n.features.hasWings && n.features.hornCount === 0,
-  },
-  {
-    promptText: 'はねがあって、ほしもようの ナビアン',
-    test: (n) => n.features.hasWings && n.features.pattern === 'star',
-  },
-  {
-    promptText: 'まるい形で、はねがある ナビアン',
-    test: (n) => n.features.shape === 'round' && n.features.hasWings,
-  },
-  {
-    promptText: 'はねがなくて、みずたまもようの ナビアン',
-    test: (n) => !n.features.hasWings && n.features.pattern === 'spots',
-  },
-  {
-    promptText: 'ツノがあって、はねがある ナビアン',
-    test: (n) => n.features.hornCount > 0 && n.features.hasWings,
-  },
-  {
-    promptText: 'はねがあって、おおきい ナビアン',
-    test: (n) => n.features.hasWings && n.features.size === 'large',
-  },
-  {
-    promptText: 'しましまもようで、ツノがある ナビアン',
-    test: (n) => n.features.pattern === 'stripes' && n.features.hornCount > 0,
-  },
-  {
-    promptText: 'ピンクで、みずたまもようの ナビアン',
-    test: (n) => n.features.color === 'pink' && n.features.pattern === 'spots',
-  },
-  {
-    promptText: 'しかくい形で、ツノが 2ほんある ナビアン',
-    test: (n) => n.features.shape === 'square' && n.features.hornCount === 2,
-  },
-  {
-    promptText: 'まるい形で、ちいさい ナビアン',
-    test: (n) => n.features.shape === 'round' && n.features.size === 'small',
-  },
-  {
-    promptText: 'ピンクで、はねがない ナビアン',
-    test: (n) => n.features.color === 'pink' && !n.features.hasWings,
-  },
-  {
-    promptText: 'きいろくて、ツノがある ナビアン',
-    test: (n) => n.features.color === 'yellow' && n.features.hornCount > 0,
-  },
-  {
-    promptText: 'しろくて、はねがある ナビアン',
-    test: (n) => n.features.color === 'white' && n.features.hasWings,
-  },
-  {
-    promptText: 'まるい形で、ほしもようの ナビアン',
-    test: (n) => n.features.shape === 'round' && n.features.pattern === 'star',
-  },
-  {
-    promptText: 'さんかくの形で、ツノが 2ほんある ナビアン',
-    test: (n) => n.features.shape === 'triangle' && n.features.hornCount === 2,
-  },
-  {
-    promptText: 'あかくて、はねがある ナビアン',
-    test: (n) => n.features.color === 'red' && n.features.hasWings,
-  },
-  {
-    promptText: 'みどりで、はねがない ナビアン',
-    test: (n) => n.features.color === 'green' && !n.features.hasWings,
-  },
-];
 
 type PropKind =
   | 'tree'
@@ -606,6 +498,8 @@ interface PlacedProp {
 }
 
 interface PlacedNavian {
+  /** 同じ子が複数いるので、個体ごとの番号で見つけた数を数える */
+  instanceId: number;
   navian: NavianCharacter;
   isTarget: boolean;
   found: boolean;
@@ -636,7 +530,7 @@ export const searchGame: MinigameModule = {
     const themeQueue = ctx.rng.shuffle(FIELD_THEMES);
 
     let round = 0;
-    let lastPromptText = '';
+    let lastTargetId = '';
     let correctCount = 0;
     let streak = 0;
     let maxStreak = 0;
@@ -717,30 +611,37 @@ export const searchGame: MinigameModule = {
         .map((k) => PROP_MAP.get(k))
         .filter((p): p is PropDef => Boolean(p));
 
-      // Choose a prompt that has at least minTargets matching Navians
-      const basePool = cfg.compound && round % 2 === 0 ? COMPOUND_PROMPTS : SIMPLE_PROMPTS;
-      const validPool = basePool.filter((p) => allNavians.filter(p.test).length >= 2);
-      const freshPool = validPool.filter((p) => p.promptText !== lastPromptText);
-      const prompt = ctx.rng.pick(
-        freshPool.length > 0 ? freshPool : validPool.length > 0 ? validPool : SIMPLE_PROMPTS,
-      );
-      lastPromptText = prompt.promptText;
+      // わかりやすさ重視: 特徴のお題ではなく、小さく見本の絵を出して
+      // 「この ナビアンを みつけよう！」の形にする。フィールドには見本と
+      // まったく同じ子を、クリアに必要な数だけ置く（数不足が起きない）。
+      let target = ctx.rng.pick(allNavians);
+      for (let i = 0; i < 6 && target.id === lastTargetId; i++) {
+        target = ctx.rng.pick(allNavians);
+      }
+      lastTargetId = target.id;
 
-      const allMatches = allNavians.filter(prompt.test);
-      const allOthers = allNavians.filter((n) => !prompt.test(n));
+      const targetCount = ctx.rng.int(cfg.minTargets, cfg.maxTargets);
+      // ほかの子は見本とは別の子だけ。難易度が上がると、同じ家族の
+      // 別のすがた（似た子）も混ざる
+      const decoyPool = allNavians.filter((n) => n.id !== target.id);
+      const similarDecoys = decoyPool.filter((n) => getFamilyId(n) === getFamilyId(target));
+      const plainDecoys = decoyPool.filter((n) => getFamilyId(n) !== getFamilyId(target));
+      const decoyCount = Math.max(0, cfg.totalCount - targetCount);
+      const similarCount =
+        ctx.difficulty === 'ADVANCED' ? Math.min(1, decoyCount) :
+        ctx.difficulty === 'MASTER' ? Math.min(2, decoyCount) : 0;
+      const chosenDecoys = [
+        ...ctx.rng.sample(similarDecoys, similarCount),
+        ...ctx.rng.sample(plainDecoys, decoyCount - similarCount),
+      ];
+      // 見本の子を targetCount たい、ほかの子を decoyCount たい
+      const board: Array<{ navian: NavianCharacter; isTarget: boolean }> = ctx.rng.shuffle([
+        ...Array.from({ length: targetCount }, () => ({ navian: target, isTarget: true })),
+        ...chosenDecoys.map((n) => ({ navian: n, isTarget: false })),
+      ]);
+      board.forEach((item) => ctx.onNavianSeen(item.navian.id));
 
-      const desiredTargets = ctx.rng.int(cfg.minTargets, cfg.maxTargets);
-      const targetMatchCount = Math.min(allMatches.length, Math.max(2, desiredTargets));
-      const chosenMatches = ctx.rng.sample(allMatches, targetMatchCount);
-      const chosenOthers = ctx.rng.sample(
-        allOthers,
-        Math.min(allOthers.length, cfg.totalCount - chosenMatches.length),
-      );
-      const board = ctx.rng.shuffle([...chosenMatches, ...chosenOthers]);
-      board.forEach((n) => ctx.onNavianSeen(n.id));
-
-      const targetIds = new Set(chosenMatches.map((n) => n.id));
-      const foundIds = new Set<string>();
+      const foundInstances = new Set<number>();
       let hadMistake = false;
       let locked = false;
 
@@ -758,20 +659,22 @@ export const searchGame: MinigameModule = {
 
       const promptBox = document.createElement('div');
       promptBox.className = 'search-prompt-box';
+      const sampleImg = createNavianImg(target, { className: 'search-sample-img' });
+      promptBox.appendChild(sampleImg);
       const promptMain = document.createElement('div');
       promptMain.className = 'search-prompt-main';
-      promptMain.textContent = `${prompt.promptText}を ${targetIds.size}たい さがそう！`;
+      promptMain.textContent = `この ナビアンを ${targetCount}たい みつけよう！`;
       promptBox.appendChild(promptMain);
 
       const counterBox = document.createElement('div');
       counterBox.className = 'search-counter-box';
       const counterLabel = document.createElement('span');
       counterLabel.className = 'search-counter-text';
-      counterLabel.textContent = `みつけた 0 / ${targetIds.size}`;
+      counterLabel.textContent = `みつけた 0 / ${targetCount}`;
       const pipsWrap = document.createElement('div');
       pipsWrap.className = 'search-counter-pips';
       const pipEls: HTMLElement[] = [];
-      for (let i = 0; i < targetIds.size; i++) {
+      for (let i = 0; i < targetCount; i++) {
         const pip = document.createElement('span');
         pip.className = 'search-pip';
         pip.textContent = '★';
@@ -895,12 +798,13 @@ export const searchGame: MinigameModule = {
 
       // Place Navians hiding behind/around props (targets first using stratified props)
       const orderedBoard = [
-        ...board.filter((n) => targetIds.has(n.id)),
-        ...board.filter((n) => !targetIds.has(n.id)),
+        ...board.filter((item) => item.isTarget),
+        ...board.filter((item) => !item.isTarget),
       ];
       const placedNavians: PlacedNavian[] = [];
 
-      orderedBoard.forEach((navian, i) => {
+      orderedBoard.forEach((item, i) => {
+        const navian = item.navian;
         const hostProp = stratifiedProps[i % stratifiedProps.length];
         const pose = ctx.rng.pick(hostProp.def.poses);
         const flipSign = hostProp.flipX ? -1 : 1;
@@ -950,8 +854,9 @@ export const searchGame: MinigameModule = {
         minimap.appendChild(mDot);
 
         placedNavians.push({
+          instanceId: i,
           navian,
-          isTarget: targetIds.has(navian.id),
+          isTarget: item.isTarget,
           found: false,
           x: nx,
           y: ny,
@@ -1116,16 +1021,16 @@ export const searchGame: MinigameModule = {
         if (hitNavian) {
           if (hitNavian.isTarget) {
             hitNavian.found = true;
-            foundIds.add(hitNavian.navian.id);
-            hitNavian.el.style.zIndex = String(4000 + foundIds.size);
+            foundInstances.add(hitNavian.instanceId);
+            hitNavian.el.style.zIndex = String(4000 + foundInstances.size);
             hitNavian.el.classList.add('is-found');
             hitNavian.minimapDot.classList.add('is-shown');
-            ctx.playSfx('tap', foundIds.size);
+            ctx.playSfx('tap', foundInstances.size);
             spawnSparkles(hitNavian.el, 12);
 
-            const foundCount = foundIds.size;
-            const left = targetIds.size - foundCount;
-            counterLabel.textContent = `みつけた ${foundCount} / ${targetIds.size}`;
+            const foundCount = foundInstances.size;
+            const left = targetCount - foundCount;
+            counterLabel.textContent = `みつけた ${foundCount} / ${targetCount}`;
             if (pipEls[foundCount - 1]) {
               pipEls[foundCount - 1].classList.add('is-lit');
             }
@@ -1163,7 +1068,7 @@ export const searchGame: MinigameModule = {
               }, 1350);
             } else {
               showFeedback(
-                `みつけた！ ${hitNavian.navian.name}！（あと ${left}たい）`,
+                `みつけた！（あと ${left}たい）`,
                 'good',
                 1900,
               );
@@ -1174,7 +1079,7 @@ export const searchGame: MinigameModule = {
             hitNavian.el.classList.remove('is-wrong-shake');
             void hitNavian.el.offsetWidth;
             hitNavian.el.classList.add('is-wrong-shake');
-            showFeedback('おしい！ おだいの とくちょうを もういちど みてね', 'try', 2100);
+            showFeedback('おしい！ みほんと おなじ子を さがそう', 'try', 2100);
           }
           return;
         }

@@ -1,126 +1,71 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
-import {
-  COLOR_LABELS,
-  createNavianImg,
-  getAllNavians,
-  PATTERN_LABELS,
-  SHAPE_LABELS,
-} from '../../data/navian-data';
+import { createNavianImg, getFamilies, getFamilyId } from '../../data/navian-data';
 import type { NavianCharacter } from '../../types';
 import { createBanner, spawnSparkles, TimerBag, type MinigameContext, type MinigameModule } from '../base';
 
-interface RuleSpec {
-  id: string;
-  label: string;
-  test: (n: NavianCharacter) => boolean;
-}
-
-const RULES: readonly RuleSpec[] = [
-  { id: 'wings-yes', label: 'はねがある', test: (n) => n.features.hasWings },
-  { id: 'wings-no', label: 'はねがない', test: (n) => !n.features.hasWings },
-  { id: 'shape-round', label: SHAPE_LABELS.round, test: (n) => n.features.shape === 'round' },
-  { id: 'shape-triangle', label: SHAPE_LABELS.triangle, test: (n) => n.features.shape === 'triangle' },
-  { id: 'shape-star', label: SHAPE_LABELS.star, test: (n) => n.features.shape === 'star' },
-  { id: 'shape-square', label: SHAPE_LABELS.square, test: (n) => n.features.shape === 'square' },
-  { id: 'horns-0', label: 'ツノがない', test: (n) => n.features.hornCount === 0 },
-  { id: 'horns-yes', label: 'ツノがある', test: (n) => n.features.hornCount > 0 },
-  { id: 'horns-2', label: 'ツノが 2ほん', test: (n) => n.features.hornCount === 2 },
-  { id: 'horns-1', label: 'ツノが 1ぽん', test: (n) => n.features.hornCount === 1 },
-  { id: 'pat-plain', label: PATTERN_LABELS.plain, test: (n) => n.features.pattern === 'plain' },
-  { id: 'pat-stripes', label: PATTERN_LABELS.stripes, test: (n) => n.features.pattern === 'stripes' },
-  { id: 'pat-spots', label: PATTERN_LABELS.spots, test: (n) => n.features.pattern === 'spots' },
-  { id: 'pat-star', label: PATTERN_LABELS.star, test: (n) => n.features.pattern === 'star' },
-  { id: 'color-red', label: COLOR_LABELS.red, test: (n) => n.features.color === 'red' },
-  { id: 'color-blue', label: COLOR_LABELS.blue, test: (n) => n.features.color === 'blue' },
-  { id: 'color-green', label: COLOR_LABELS.green, test: (n) => n.features.color === 'green' },
-  { id: 'color-yellow', label: COLOR_LABELS.yellow, test: (n) => n.features.color === 'yellow' },
-  { id: 'color-purple', label: COLOR_LABELS.purple, test: (n) => n.features.color === 'purple' },
-  { id: 'color-pink', label: COLOR_LABELS.pink, test: (n) => n.features.color === 'pink' },
-  { id: 'color-white', label: COLOR_LABELS.white, test: (n) => n.features.color === 'white' },
-];
-
-// じょうきゅう以上: 2つの見た目を組み合わせたルール
-const COMPOUND_RULES: readonly RuleSpec[] = [
-  { id: 'wings-horns', label: 'はねがあって、ツノがある', test: (n) => n.features.hasWings && n.features.hornCount > 0 },
-  { id: 'wings-nohorns', label: 'はねがあって、ツノがない', test: (n) => n.features.hasWings && n.features.hornCount === 0 },
-  { id: 'nowings-horns', label: 'はねがなくて、ツノがある', test: (n) => !n.features.hasWings && n.features.hornCount > 0 },
-  { id: 'round-wings', label: 'まるい形で、はねがある', test: (n) => n.features.shape === 'round' && n.features.hasWings },
-  { id: 'triangle-wings', label: 'さんかくの形で、はねがある', test: (n) => n.features.shape === 'triangle' && n.features.hasWings },
-  { id: 'starpat-wings', label: 'ほしもようで、はねがある', test: (n) => n.features.pattern === 'star' && n.features.hasWings },
-  { id: 'spots-nowings', label: 'みずたまもようで、はねがない', test: (n) => n.features.pattern === 'spots' && !n.features.hasWings },
-  { id: 'white-wings', label: 'しろくて、はねがある', test: (n) => n.features.color === 'white' && n.features.hasWings },
-  { id: 'purple-wings', label: 'むらさきで、はねがある', test: (n) => n.features.color === 'purple' && n.features.hasWings },
-  { id: 'pink-nowings', label: 'ピンクで、はねがない', test: (n) => n.features.color === 'pink' && !n.features.hasWings },
-];
-
 /**
  * PATTERN 02: ちがうナビアン (odd-one-out)
- * All Navians except ONE share a clear visual rule; verifies no competing accidental rule.
+ * わかりやすさ重視: 4枚のうち3枚は同じ家族（進化3段階のすがた）、
+ * 1枚だけ別の家族の子。色・形などの特徴ラベルでは判断させず、
+ * 「3たいは おなじ なかま」という見た目だけで分かる形にする。
+ * 難易度は、別の子の似通い具合（似ていない→似ている）で調整する。
+ * 特徴データは似た子の選定（内部の難易度調整）にだけ使う。
  */
 export const oddOneOutGame: MinigameModule = {
   id: 'odd-one-out',
   mount(ctx: MinigameContext) {
     const timers = new TimerBag();
     const cfg = DIFFICULTY_CONFIGS[ctx.difficulty].oddOneOut;
-    const allNavians = getAllNavians();
+    const families = getFamilies().filter((f) => f.length === 3);
+    const allNavians = families.flat();
 
     let round = 0;
-    let lastRuleId = '';
+    let lastFamilyId = '';
     let correctCount = 0;
     let streak = 0;
     let maxStreak = 0;
 
-    const activeRules = cfg.tier >= 3 ? [...RULES, ...COMPOUND_RULES] : RULES;
-
-    const hasCompetingOddOne = (cards: NavianCharacter[], oddId: string): boolean => {
-      for (const r of activeRules) {
-        const matching = cards.filter(r.test);
-        const nonMatching = cards.filter((c) => !r.test(c));
-        if (nonMatching.length === 1 && nonMatching[0].id !== oddId) return true;
-        if (matching.length === 1 && matching[0].id !== oddId) return true;
+    // 家族への似通い具合（内部の難易度調整用。お題の言葉には出さない）
+    const similarityToFamily = (n: NavianCharacter, family: NavianCharacter[]): number => {
+      let best = 0;
+      for (const m of family) {
+        let score = 0;
+        if (n.features.color === m.features.color) score += 2;
+        if (n.features.shape === m.features.shape) score += 2;
+        if (n.features.hasWings === m.features.hasWings) score += 1;
+        if (n.features.hornCount === m.features.hornCount) score += 1;
+        if (n.features.pattern === m.features.pattern) score += 1;
+        best = Math.max(best, score);
       }
-      return false;
+      return best;
     };
 
-    const generateQuestion = (): {
-      cards: NavianCharacter[];
-      odd: NavianCharacter;
-      reason: string;
-    } => {
-      const targetCount = cfg.cardCount;
-
-      const eligibleRules = activeRules.filter((r) => {
-        const matches = allNavians.filter(r.test);
-        const nonMatches = allNavians.filter((n) => !r.test(n));
-        return matches.length >= targetCount - 1 && nonMatches.length >= 1;
-      });
-
-      // Try up to 40 times to find a completely unambiguous set (no competing accidental odd-one-out)
-      for (let attempt = 0; attempt < 60; attempt++) {
-        let rule = ctx.rng.pick(eligibleRules);
-        for (let i = 0; i < 6 && rule.id === lastRuleId; i++) rule = ctx.rng.pick(eligibleRules);
-        const group = ctx.rng.sample(allNavians.filter(rule.test), targetCount - 1);
-        const odd = ctx.rng.pick(allNavians.filter((n) => !rule.test(n)));
-        const cards = ctx.rng.shuffle([...group, odd]);
-        if (!hasCompetingOddOne(cards, odd.id)) {
-          lastRuleId = rule.id;
-          return {
-            cards,
-            odd,
-            reason: `ほかは みんな「${rule.label}」ナビアンだよ！`,
-          };
-        }
+    const generateQuestion = (): { cards: NavianCharacter[]; odd: NavianCharacter } => {
+      let family = ctx.rng.pick(families);
+      for (let i = 0; i < 6 && getFamilyId(family[0]) === lastFamilyId; i++) {
+        family = ctx.rng.pick(families);
       }
+      lastFamilyId = getFamilyId(family[0]);
 
-      // Clean fallback with wings rule
-      const fallbackRule = RULES[0];
-      const group = ctx.rng.sample(allNavians.filter(fallbackRule.test), targetCount - 1);
-      const odd = ctx.rng.pick(allNavians.filter((n) => !fallbackRule.test(n)));
-      return {
-        cards: ctx.rng.shuffle([...group, odd]),
-        odd,
-        reason: `ほかは みんな「${fallbackRule.label}」ナビアンだよ！`,
-      };
+      const others = allNavians
+        .filter((n) => getFamilyId(n) !== lastFamilyId)
+        .map((n) => ({ n, score: similarityToFamily(n, family) }))
+        .sort((a, b) => a.score - b.score);
+
+      // しょきゅうは似ていない子、上ほど似た子。ただし一番似た子までは
+      // 寄せすぎない（モヤモヤ回避のため上位の少し手前まで）
+      const len = others.length;
+      const pool =
+        cfg.tier === 1
+          ? others.slice(0, Math.max(4, Math.floor(len / 4)))
+          : cfg.tier === 2
+            ? others.slice(Math.floor(len / 4), Math.floor(len / 2))
+            : cfg.tier === 3
+              ? others.slice(Math.floor(len / 2), Math.floor((len * 3) / 4))
+              : others.slice(Math.floor((len * 3) / 4), Math.max(Math.floor((len * 3) / 4) + 1, len - 4));
+      const odd = ctx.rng.pick(pool.length > 0 ? pool : others).n;
+
+      return { cards: ctx.rng.shuffle([...family, odd]), odd };
     };
 
     const startRound = () => {
@@ -128,7 +73,7 @@ export const oddOneOutGame: MinigameModule = {
       round += 1;
       ctx.onProgress(round, ctx.totalRounds);
 
-      const { cards, odd, reason } = generateQuestion();
+      const { cards, odd } = generateQuestion();
       cards.forEach((n) => ctx.onNavianSeen(n.id));
 
       let locked = false;
@@ -139,8 +84,8 @@ export const oddOneOutGame: MinigameModule = {
       root.className = 'mg-layout mg-odd';
 
       const banner = createBanner(
-        'なかまはずれの ナビアンは だれかな？',
-        'いろ・かたち・はね・ツノ・もようを よく くらべてみよう！',
+        'なかまはずれは どれ？',
+        '3たいは おなじ なかまだよ。ちがう子を タップしよう！',
       );
       root.appendChild(banner);
 
@@ -175,7 +120,7 @@ export const oddOneOutGame: MinigameModule = {
             ctx.onAnswer(perfect);
             ctx.playSfx('correct');
             spawnSparkles(btn, 12);
-            feedbackEl.textContent = `せいかい！ ${reason}`;
+            feedbackEl.textContent = 'せいかい！ ほかは みんな おなじ なかまだよ！';
             feedbackEl.className = 'mg-feedback is-good';
 
             timers.setTimeout(() => {
@@ -195,7 +140,7 @@ export const oddOneOutGame: MinigameModule = {
             btn.classList.remove('anim-shake');
             void btn.offsetWidth;
             btn.classList.add('anim-shake');
-            feedbackEl.textContent = 'ちがうみたい！ みんなに 共通する とくちょうを さがそう';
+            feedbackEl.textContent = 'ちがうみたい！ この子は なかまだよ';
             feedbackEl.className = 'mg-feedback is-try';
           }
         });

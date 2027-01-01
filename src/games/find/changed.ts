@@ -11,8 +11,6 @@ import { createBanner, spawnSparkles, TimerBag, type MinigameContext, type Minig
 
 interface SceneSlot {
   navian: NavianCharacter | null;
-  flipped?: boolean;
-  upsideDown?: boolean;
   big?: boolean;
   changed?: boolean;
   changeLabel?: string;
@@ -21,7 +19,7 @@ interface SceneSlot {
 /**
  * FIND 01: どこがかわった？ (changed)
  * Observe a scene of Navians; after a brief transition, 1 or 2 slots change
- * (different Navian, orientation flip/tilt, size change, or new Navian appearing).
+ * (different Navian, size change, or new Navian appearing). さかさま等の向きの変化は使わない。
  */
 export const changedGame: MinigameModule = {
   id: 'changed',
@@ -68,7 +66,7 @@ export const changedGame: MinigameModule = {
       );
 
       let unusedCursor = 0;
-      const changeTypes: Array<'swap' | 'upside' | 'big' | 'add' | 'evolve'> = ['swap', 'upside', 'big', 'evolve'];
+      const changeTypes: Array<'swap' | 'big' | 'add' | 'evolve'> = ['swap', 'big', 'evolve'];
       if (emptyIndices.length > 0 && unused.length > 0) changeTypes.push('add');
 
       const changedSlotIndices = new Set<number>();
@@ -144,11 +142,6 @@ export const changedGame: MinigameModule = {
           slot.changed = true;
           slot.changeLabel = 'べつの ナビアンに かわったよ！';
           changedSlotIndices.add(idx);
-        } else if (kind === 'upside') {
-          slot.upsideDown = true;
-          slot.changed = true;
-          slot.changeLabel = 'さかさまに なったよ！';
-          changedSlotIndices.add(idx);
         } else {
           slot.big = true;
           slot.changed = true;
@@ -168,7 +161,7 @@ export const changedGame: MinigameModule = {
 
       const banner = createBanner(
         'いまの ばめんを よく おぼえてね！',
-        'ばしょ・かたち・おおきさ・かずを みておこう',
+        'ばしょ・おおきさ・かずを みておこう',
       );
       root.appendChild(banner);
 
@@ -206,12 +199,7 @@ export const changedGame: MinigameModule = {
 
           if (slot.navian) {
             const img = createNavianImg(slot.navian, {
-              className: [
-                slot.upsideDown ? 'is-upside-down' : '',
-                slot.big ? 'is-enlarged' : '',
-              ]
-                .filter(Boolean)
-                .join(' '),
+              className: slot.big ? 'is-enlarged' : '',
             });
             cell.appendChild(img);
           }

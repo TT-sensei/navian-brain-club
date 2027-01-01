@@ -58,7 +58,6 @@ export interface DifficultyConfig {
   };
   search: {
     totalCount: number;
-    compound: boolean;
     fieldWidth: number;
     fieldHeight: number;
     propCount: number;
@@ -95,7 +94,6 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
     changed: { navianCount: 3, gridSlots: 4, changeCount: 1, observeMs: 5200 },
     search: {
       totalCount: 6,
-      compound: false,
       fieldWidth: 1360,
       fieldHeight: 820,
       propCount: 22,
@@ -124,14 +122,13 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
     changed: { navianCount: 4, gridSlots: 6, changeCount: 1, observeMs: 4600 },
     search: {
       totalCount: 9,
-      compound: false,
       fieldWidth: 1680,
       fieldHeight: 980,
       propCount: 32,
       minTargets: 2,
       maxTargets: 3,
     },
-    transform: { changeCount: 1, choiceCount: 4, observeMs: 4200, includeSize: false, preDecorate: false },
+    transform: { changeCount: 1, choiceCount: 3, observeMs: 4200, includeSize: false, preDecorate: false },
   },
   ADVANCED: {
     rounds: 5,
@@ -141,7 +138,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
     silhouette: { choiceCount: 5, similarDistractors: true, rotated: false },
     rhythmStep: { minSteps: 6, maxSteps: 8, beatMs: 590, stepTypes: 4, complexity: 3 },
     nextNavian: { seqLength: 5, choiceCount: 4, tier: 3 },
-    oddOneOut: { cardCount: 6, tier: 3 },
+    oddOneOut: { cardCount: 4, tier: 3 },
     podiumLogic: {
       navianCount: 4,
       maxClues: 4,
@@ -153,24 +150,23 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
     changed: { navianCount: 6, gridSlots: 8, changeCount: 2, observeMs: 4400 },
     search: {
       totalCount: 11,
-      compound: true,
       fieldWidth: 1960,
       fieldHeight: 1140,
       propCount: 40,
       minTargets: 3,
       maxTargets: 4,
     },
-    transform: { changeCount: 2, choiceCount: 4, observeMs: 3800, includeSize: false, preDecorate: true },
+    transform: { changeCount: 1, choiceCount: 3, observeMs: 3800, includeSize: false, preDecorate: true },
   },
   MASTER: {
     rounds: 5,
     lineUp: { minCount: 8, maxCount: 9, showMs: 580, gapMs: 170, decoys: 3 },
     hideAndSeek: { totalShown: 8, hiddenCount: 2, observeMs: 3800, choiceCount: 6 },
     positionGrid: { cols: 4, rows: 3, navianCount: 6, observeMs: 4200 },
-    silhouette: { choiceCount: 6, similarDistractors: true, rotated: true },
+    silhouette: { choiceCount: 6, similarDistractors: true, rotated: false },
     rhythmStep: { minSteps: 8, maxSteps: 10, beatMs: 510, stepTypes: 4, complexity: 4 },
     nextNavian: { seqLength: 6, choiceCount: 4, tier: 4 },
-    oddOneOut: { cardCount: 6, tier: 4 },
+    oddOneOut: { cardCount: 4, tier: 4 },
     podiumLogic: {
       navianCount: 5,
       maxClues: 5,
@@ -182,14 +178,13 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
     changed: { navianCount: 7, gridSlots: 8, changeCount: 2, observeMs: 3800 },
     search: {
       totalCount: 12,
-      compound: true,
       fieldWidth: 2240,
       fieldHeight: 1280,
       propCount: 48,
       minTargets: 3,
       maxTargets: 4,
     },
-    transform: { changeCount: 2, choiceCount: 5, observeMs: 3200, includeSize: true, preDecorate: true },
+    transform: { changeCount: 1, choiceCount: 3, observeMs: 3200, includeSize: true, preDecorate: true },
   },
 };
 
