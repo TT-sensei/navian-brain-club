@@ -1,10 +1,8 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
 import {
-  ATTR_LABELS,
   COLOR_LABELS,
   createNavianImg,
   getAllNavians,
-  getEvolutionStage,
   PATTERN_LABELS,
   SHAPE_LABELS,
   SIZE_LABELS,
@@ -35,14 +33,10 @@ const SIMPLE_PROMPTS: readonly SearchPrompt[] = [
   { promptText: `${COLOR_LABELS.purple} ナビアン`, test: (n) => n.features.color === 'purple' },
   { promptText: `${COLOR_LABELS.pink} ナビアン`, test: (n) => n.features.color === 'pink' },
   { promptText: `${SHAPE_LABELS.square}の ナビアン`, test: (n) => n.features.shape === 'square' },
-  { promptText: `${ATTR_LABELS.fire.label}の ナビアン`, test: (n) => n.attribute === 'fire' },
-  { promptText: `${ATTR_LABELS.water.label}の ナビアン`, test: (n) => n.attribute === 'water' },
-  { promptText: `${ATTR_LABELS.grass.label}の ナビアン`, test: (n) => n.attribute === 'grass' },
-  { promptText: `${ATTR_LABELS.light.label}の ナビアン`, test: (n) => n.attribute === 'light' },
-  { promptText: `${ATTR_LABELS.dark.label}の ナビアン`, test: (n) => n.attribute === 'dark' },
-  { promptText: `${ATTR_LABELS.wind.label}の ナビアン`, test: (n) => n.attribute === 'wind' },
-  { promptText: `${SIZE_LABELS.large} ラスエボの ナビアン`, test: (n) => getEvolutionStage(n) === 2 },
-  { promptText: `${SIZE_LABELS.small} しんかまえの ナビアン`, test: (n) => getEvolutionStage(n) === 0 },
+  { promptText: 'ツノのない ナビアン', test: (n) => n.features.hornCount === 0 },
+  { promptText: `${PATTERN_LABELS.plain}の ナビアン`, test: (n) => n.features.pattern === 'plain' },
+  { promptText: `${SIZE_LABELS.large} ナビアン`, test: (n) => n.features.size === 'large' },
+  { promptText: `${SIZE_LABELS.small} ナビアン`, test: (n) => n.features.size === 'small' },
 ];
 
 const COMPOUND_PROMPTS: readonly SearchPrompt[] = [
@@ -67,12 +61,12 @@ const COMPOUND_PROMPTS: readonly SearchPrompt[] = [
     test: (n) => n.features.hornCount > 0 && n.features.hasWings,
   },
   {
-    promptText: 'はねがあって、ラスエボの ナビアン',
-    test: (n) => n.features.hasWings && getEvolutionStage(n) === 2,
+    promptText: 'はねがあって、おおきい ナビアン',
+    test: (n) => n.features.hasWings && n.features.size === 'large',
   },
   {
-    promptText: 'しましまもようで、エボルの ナビアン',
-    test: (n) => n.features.pattern === 'stripes' && getEvolutionStage(n) === 1,
+    promptText: 'しましまもようで、ツノがある ナビアン',
+    test: (n) => n.features.pattern === 'stripes' && n.features.hornCount > 0,
   },
   {
     promptText: 'ピンクで、みずたまもようの ナビアン',
@@ -83,8 +77,16 @@ const COMPOUND_PROMPTS: readonly SearchPrompt[] = [
     test: (n) => n.features.shape === 'square' && n.features.hornCount === 2,
   },
   {
-    promptText: 'まるい形で、しんかまえの ナビアン',
-    test: (n) => n.features.shape === 'round' && getEvolutionStage(n) === 0,
+    promptText: 'まるい形で、ちいさい ナビアン',
+    test: (n) => n.features.shape === 'round' && n.features.size === 'small',
+  },
+  {
+    promptText: 'ピンクで、はねがない ナビアン',
+    test: (n) => n.features.color === 'pink' && !n.features.hasWings,
+  },
+  {
+    promptText: 'きいろくて、ツノがある ナビアン',
+    test: (n) => n.features.color === 'yellow' && n.features.hornCount > 0,
   },
 ];
 
@@ -884,10 +886,10 @@ export const searchGame: MinigameModule = {
 
         const baseSize =
           navian.features.size === 'large'
-            ? 94
+            ? 108
             : navian.features.size === 'small'
-              ? 78
-              : 86;
+              ? 68
+              : 88;
 
         const nx = Math.max(
           64,

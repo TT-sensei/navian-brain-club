@@ -55,20 +55,20 @@ export const silhouetteGame: MinigameModule = {
       let distractors: NavianCharacter[];
       const familyOthers = getEvolutionFamily(target).filter((n) => n.id !== target.id);
       if (cfg.similarDistractors) {
-        // 同じ系統の進化系を先に入れて、進化の見分けを問う
+        // 似たすがたを先に入れて、かげの見分けを問う
         const ranked = ctx.rng
           .shuffle(others.filter((n) => !familyOthers.some((f) => f.id === n.id)))
           .sort((a, b) => similarityScore(b, target) - similarityScore(a, target));
         distractors = [...ctx.rng.shuffle(familyOthers), ...ranked].slice(0, neededDistractors);
       } else if (cfg.choiceCount >= 4) {
-        // ふつう: 同じ系統を1たいだけ混ぜる
+        // ふつう: 似たすがたを1たいだけ混ぜる
         const rest = ctx.rng.sample(
           others.filter((n) => !familyOthers.some((f) => f.id === n.id)),
           neededDistractors - 1,
         );
         distractors = [ctx.rng.pick(familyOthers), ...rest];
       } else {
-        // しょきゅう: 同じ系統は入れず、見分けやすく
+        // しょきゅう: 似たすがたは入れず、見分けやすく
         distractors = ctx.rng.sample(
           others.filter((n) => !familyOthers.some((f) => f.id === n.id)),
           neededDistractors,

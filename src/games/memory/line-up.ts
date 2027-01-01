@@ -31,7 +31,7 @@ export const lineUpGame: MinigameModule = {
         cfg.minCount + Math.floor(((round - 1) / Math.max(1, ctx.totalRounds - 1)) * (span + 0.5)),
       );
 
-      // しょきゅうは同じ系統を避けて見分けやすく、上では進化系も混ぜる
+      // しょきゅうは似たすがたを避けて見分けやすく、上では似たすがたも混ぜる
       let sequence: NavianCharacter[] = ctx.rng.sample(allNavians, seqLen);
       if (cfg.decoys <= 1) {
         for (let i = 0; i < 20; i++) {
@@ -47,7 +47,7 @@ export const lineUpGame: MinigameModule = {
       const remaining = allNavians.filter((n) => !seqIds.has(n.id));
       const similarDecoys = remaining.filter((n) =>
         sequence.some(
-          (x) => getFamilyId(x) === getFamilyId(n) || x.attribute === n.attribute,
+          (x) => getFamilyId(x) === getFamilyId(n) || x.features.color === n.features.color,
         ),
       );
       const decoys = ctx.rng.sample(

@@ -88,12 +88,12 @@ export const changedGame: MinigameModule = {
 
         if (kind === 'evolve' && slot.navian && getEvolutionStage(slot.navian) < 2) {
           const evolved = getEvolutionFamily(slot.navian)[getEvolutionStage(slot.navian) + 1];
-          // 進化先が既に場面にいると紛らわしいので、その場合は通常の入れ替えへ
+          // 変わった先のすがたが既に場面にいると紛らわしいので、その場合は通常の入れ替えへ
           if (!afterSlots.some((x) => x.navian?.id === evolved.id)) {
             ctx.onNavianSeen(evolved.id);
             slot.navian = evolved;
             slot.changed = true;
-            slot.changeLabel = 'しんかしたよ！';
+            slot.changeLabel = 'すがたが かわったよ！';
             changedSlotIndices.add(idx);
             continue;
           }
@@ -104,7 +104,7 @@ export const changedGame: MinigameModule = {
             (u, i) =>
               i >= unusedCursor &&
               slot.navian &&
-              (u.attribute === slot.navian.attribute ||
+              (u.features.color === slot.navian.features.color ||
                 u.features.shape === slot.navian.features.shape),
           );
           if (similarIdx > unusedCursor) {

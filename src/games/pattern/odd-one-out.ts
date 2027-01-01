@@ -1,9 +1,8 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
 import {
-  ATTR_LABELS,
+  COLOR_LABELS,
   createNavianImg,
   getAllNavians,
-  getFamilies,
   PATTERN_LABELS,
   SHAPE_LABELS,
 } from '../../data/navian-data';
@@ -21,19 +20,22 @@ const RULES: readonly RuleSpec[] = [
   { id: 'wings-no', label: 'はねがない', test: (n) => !n.features.hasWings },
   { id: 'shape-round', label: SHAPE_LABELS.round, test: (n) => n.features.shape === 'round' },
   { id: 'shape-triangle', label: SHAPE_LABELS.triangle, test: (n) => n.features.shape === 'triangle' },
+  { id: 'shape-star', label: SHAPE_LABELS.star, test: (n) => n.features.shape === 'star' },
+  { id: 'shape-square', label: SHAPE_LABELS.square, test: (n) => n.features.shape === 'square' },
   { id: 'horns-0', label: 'ツノがない', test: (n) => n.features.hornCount === 0 },
   { id: 'horns-yes', label: 'ツノがある', test: (n) => n.features.hornCount > 0 },
   { id: 'horns-2', label: 'ツノが 2ほん', test: (n) => n.features.hornCount === 2 },
+  { id: 'horns-1', label: 'ツノが 1ぽん', test: (n) => n.features.hornCount === 1 },
   { id: 'pat-plain', label: PATTERN_LABELS.plain, test: (n) => n.features.pattern === 'plain' },
   { id: 'pat-stripes', label: PATTERN_LABELS.stripes, test: (n) => n.features.pattern === 'stripes' },
   { id: 'pat-spots', label: PATTERN_LABELS.spots, test: (n) => n.features.pattern === 'spots' },
   { id: 'pat-star', label: PATTERN_LABELS.star, test: (n) => n.features.pattern === 'star' },
-  { id: 'attr-fire', label: `${ATTR_LABELS.fire.label}の なかま`, test: (n) => n.attribute === 'fire' },
-  { id: 'attr-water', label: `${ATTR_LABELS.water.label}の なかま`, test: (n) => n.attribute === 'water' },
-  { id: 'attr-grass', label: `${ATTR_LABELS.grass.label}の なかま`, test: (n) => n.attribute === 'grass' },
-  { id: 'attr-light', label: `${ATTR_LABELS.light.label}の なかま`, test: (n) => n.attribute === 'light' },
-  { id: 'attr-dark', label: `${ATTR_LABELS.dark.label}の なかま`, test: (n) => n.attribute === 'dark' },
-  { id: 'attr-wind', label: `${ATTR_LABELS.wind.label}の なかま`, test: (n) => n.attribute === 'wind' },
+  { id: 'color-red', label: COLOR_LABELS.red, test: (n) => n.features.color === 'red' },
+  { id: 'color-blue', label: COLOR_LABELS.blue, test: (n) => n.features.color === 'blue' },
+  { id: 'color-green', label: COLOR_LABELS.green, test: (n) => n.features.color === 'green' },
+  { id: 'color-yellow', label: COLOR_LABELS.yellow, test: (n) => n.features.color === 'yellow' },
+  { id: 'color-purple', label: COLOR_LABELS.purple, test: (n) => n.features.color === 'purple' },
+  { id: 'color-pink', label: COLOR_LABELS.pink, test: (n) => n.features.color === 'pink' },
 ];
 
 /**
@@ -70,25 +72,6 @@ export const oddOneOutGame: MinigameModule = {
     } => {
       const targetCount = cfg.cardCount;
 
-      // 進化ファミリー問題: 3たいは同じ系統の進化、1たいだけ別の系統
-      if (cfg.tier >= 2 && targetCount === 4 && lastRuleId !== 'family' && ctx.rng.next() < 0.35) {
-        const fam = ctx.rng.pick(getFamilies());
-        const oddPool = getAllNavians().filter(
-          (n) => !fam.some((f) => f.id === n.id),
-        );
-        for (let attempt = 0; attempt < 40; attempt++) {
-          const odd = ctx.rng.pick(oddPool);
-          const cards = ctx.rng.shuffle([...fam, odd]);
-          if (!hasCompetingOddOne(cards, odd.id)) {
-            lastRuleId = 'family';
-            return {
-              cards,
-              odd,
-              reason: 'ほかは みんな おなじ なかまの しんかだよ！',
-            };
-          }
-        }
-      }
       const eligibleRules = RULES.filter((r) => {
         const matches = allNavians.filter(r.test);
         const nonMatches = allNavians.filter((n) => !r.test(n));
@@ -140,7 +123,7 @@ export const oddOneOutGame: MinigameModule = {
 
       const banner = createBanner(
         'なかまはずれの ナビアンは だれかな？',
-        'かたち・はね・ツノ・もようを よく くらべてみよう！',
+        'いろ・かたち・はね・ツノ・もようを よく くらべてみよう！',
       );
       root.appendChild(banner);
 

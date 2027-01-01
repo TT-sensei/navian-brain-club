@@ -1,6 +1,7 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
 import type { Rng } from '../../core/rng';
-import { ATTR_LABELS, createNavianImg, getAllNavians } from '../../data/navian-data';
+import { createNavianImg, getAllNavians } from '../../data/navian-data';
+import type { NavianColor } from '../../types';
 import type { NavianCharacter } from '../../types';
 import {
   createBanner,
@@ -38,6 +39,16 @@ interface PodiumPuzzle {
 }
 
 const RANK_MEDALS = ['👑', '🥈', '🥉', '⭐', '🌸'] as const;
+
+/** チップの色は見た目の色に合わせる（設定上の分類は使わない） */
+const COLOR_CHIP: Record<NavianColor, { bg: string; accent: string }> = {
+  red: { bg: '#FFE2D8', accent: '#EF553F' },
+  blue: { bg: '#D9F0FF', accent: '#3999E8' },
+  green: { bg: '#DCF7DF', accent: '#48A85B' },
+  yellow: { bg: '#FFF2C2', accent: '#E5B83E' },
+  purple: { bg: '#EFE0FF', accent: '#7B5EA7' },
+  pink: { bg: '#FFE0EC', accent: '#E56B9F' },
+};
 
 /** Generate all permutations of [0 .. n-1]. For n <= 5, n! <= 120. */
 function generatePermutations(n: number): number[][] {
@@ -322,9 +333,9 @@ function buildUniquePuzzle(
 function createInlineNavianChip(navian: NavianCharacter): HTMLElement {
   const chip = document.createElement('span');
   chip.className = 'podium-clue-chip';
-  const attr = ATTR_LABELS[navian.attribute];
-  chip.style.setProperty('--chip-bg', attr.bg);
-  chip.style.setProperty('--chip-accent', attr.color);
+  const chipColor = COLOR_CHIP[navian.features.color];
+  chip.style.setProperty('--chip-bg', chipColor.bg);
+  chip.style.setProperty('--chip-accent', chipColor.accent);
 
   const img = createNavianImg(navian, { className: 'podium-clue-icon' });
   const name = document.createElement('span');
@@ -632,8 +643,7 @@ export const podiumLogicGame: MinigameModule = {
           btn.className = `podium-candidate-btn ${isPlaced ? 'is-used' : ''}`;
           btn.disabled = locked || isPlaced;
 
-          const attr = ATTR_LABELS[nav.attribute];
-          btn.style.setProperty('--cand-bg', attr.bg);
+          btn.style.setProperty('--cand-bg', COLOR_CHIP[nav.features.color].bg);
 
           btn.appendChild(createNavianImg(nav, { className: 'podium-candidate-img' }));
           const label = document.createElement('span');

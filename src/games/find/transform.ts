@@ -9,7 +9,7 @@ import {
   type MinigameModule,
 } from '../base';
 
-type TransformPart = 'color' | 'pattern' | 'horns' | 'wings' | 'size' | 'evolution';
+type TransformPart = 'color' | 'pattern' | 'horns' | 'wings' | 'size' | 'sugata';
 
 interface PartDef {
   id: TransformPart;
@@ -24,7 +24,7 @@ const PART_DEFS: readonly PartDef[] = [
   { id: 'horns', label: 'ツノ', icon: '👑', desc: 'あたまの ツノが かわったよ！' },
   { id: 'wings', label: 'はね', icon: '🦋', desc: 'せなかの はねが かわったよ！' },
   { id: 'size', label: 'おおきさ', icon: '📏', desc: 'おおきさが かわったよ！' },
-  { id: 'evolution', label: 'しんか', icon: '✨', desc: 'しんかして すがたが かわったよ！' },
+  { id: 'sugata', label: 'すがた', icon: '✨', desc: 'すがたが まるごと かわったよ！' },
 ];
 
 const PART_MAP = new Map<TransformPart, PartDef>(PART_DEFS.map((p) => [p.id, p]));
@@ -151,12 +151,12 @@ export const transformGame: MinigameModule = {
       const baseParts: TransformPart[] = cfg.includeSize
         ? ['color', 'pattern', 'horns', 'wings', 'size']
         : ['color', 'pattern', 'horns', 'wings'];
-      const candidateParts: TransformPart[] = [...baseParts, 'evolution'];
+      const candidateParts: TransformPart[] = [...baseParts, 'sugata'];
 
-      // ときどき「しんか」問題: 次の段階のすがたに変わる（変化はしんか1つだけ）
+      // ときどき「すがた」問題: 別のすがたにまるごと変わる（変化はすがた1つだけ）
       const isEvolutionRound = ctx.rng.next() < 0.3;
       const changedParts = isEvolutionRound
-        ? (['evolution'] as TransformPart[])
+        ? (['sugata'] as TransformPart[])
         : ctx.rng.sample(baseParts, cfg.changeCount);
       const changedSet = new Set<TransformPart>(changedParts);
 
@@ -183,7 +183,7 @@ export const transformGame: MinigameModule = {
         sizeMode: 'normal',
       };
 
-      if (cfg.preDecorate) {
+      if (cfg.preDecorate && !isEvolutionRound) {
         // Add 1 unchanged accessory as a subtle distractor
         const unchangedPool = candidateParts.filter(
           (p) => !changedSet.has(p) && (p === 'pattern' || p === 'horns' || p === 'wings'),
@@ -212,8 +212,17 @@ export const transformGame: MinigameModule = {
       }
 
       // Build choices (all changed parts + remaining distractors up to choiceCount)
+      // すがた問題では、絵で実際に変わって見える部分（はねがはえた等）を
+      // 不正解の選択肢にしない。見た目で判断して当たっているのに外れにしないため。
+      const visiblyChanged = new Set<TransformPart>();
+      if (isEvolutionRound) {
+        if (afterNavian.features.color !== navian.features.color) visiblyChanged.add('color');
+        if (afterNavian.features.pattern !== navian.features.pattern) visiblyChanged.add('pattern');
+        if (afterNavian.features.hornCount !== navian.features.hornCount) visiblyChanged.add('horns');
+        if (afterNavian.features.hasWings !== navian.features.hasWings) visiblyChanged.add('wings');
+      }
       const distractorParts = ctx.rng.shuffle(
-        candidateParts.filter((p) => !changedSet.has(p)),
+        candidateParts.filter((p) => !changedSet.has(p) && !visiblyChanged.has(p)),
       );
       const choiceParts = ctx.rng.shuffle([
         ...changedParts,
@@ -231,7 +240,7 @@ export const transformGame: MinigameModule = {
 
       const banner = createBanner(
         'この ナビアンを よく おぼえてね！',
-        'いろ・もよう・ツノ・はねを しっかり みておこう',
+        'いろ・もよう・ツノ・はね・すがたを しっかり みておこう',
       );
       root.appendChild(banner);
 

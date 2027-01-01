@@ -44,7 +44,7 @@ export const hideAndSeekGame: MinigameModule = {
       const similarFirst = ctx.rng.shuffle(
         notShown.filter((n) =>
           hiddenList.some(
-            (h) => getFamilyId(h) === getFamilyId(n) || h.attribute === n.attribute,
+            (h) => getFamilyId(h) === getFamilyId(n) || h.features.color === n.features.color,
           ),
         ),
       );

@@ -1,12 +1,9 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
 import {
-  ATTR_LABELS,
   COLOR_LABELS,
   createNavianImg,
   getAllNavians,
-  getEvolutionFamily,
-  getFamilies,
-  getFamilyId,
+  PATTERN_LABELS,
   SHAPE_LABELS,
 } from '../../data/navian-data';
 import type { NavianCharacter } from '../../types';
@@ -46,51 +43,28 @@ export const nextNavianGame: MinigameModule = {
 
       // Pick a rule family based on difficulty tier
       const families: Array<
-        'abab' | 'abc' | 'aab' | 'size-ab' | 'wings-ab' | 'shape-ab' | 'color-abc' | 'evo-up' | 'evo-cycle'
+        | 'abab'
+        | 'abc'
+        | 'aab'
+        | 'size-ab'
+        | 'wings-ab'
+        | 'shape-ab'
+        | 'horns-ab'
+        | 'pattern-ab'
+        | 'color-abc'
       > =
         tier === 1
-          ? ['abab', 'size-ab', 'abab', 'evo-up']
+          ? ['abab', 'size-ab', 'abab', 'wings-ab']
           : tier === 2
-            ? ['abc', 'aab', 'size-ab', 'wings-ab', 'evo-up']
+            ? ['abc', 'aab', 'size-ab', 'wings-ab', 'horns-ab']
             : tier === 3
-              ? ['abc', 'aab', 'wings-ab', 'shape-ab', 'color-abc', 'evo-up', 'evo-cycle']
-              : ['aab', 'wings-ab', 'shape-ab', 'color-abc', 'evo-cycle', 'evo-up'];
+              ? ['abc', 'aab', 'wings-ab', 'shape-ab', 'color-abc', 'horns-ab']
+              : ['aab', 'wings-ab', 'shape-ab', 'color-abc', 'horns-ab', 'pattern-ab'];
 
       // 同じ型の問題が続かないようにする
       let family = ctx.rng.pick(families);
       for (let i = 0; i < 6 && family === lastFamily; i++) family = ctx.rng.pick(families);
       lastFamily = family;
-
-      if (family === 'evo-up' || family === 'evo-cycle') {
-        // 進化の順番: しんかまえ→エボル→ラスエボ（evo-cycleは次の系統へつづく）
-        const fams = ctx.rng.shuffle(getFamilies());
-        const famA = fams[0];
-        const famB = fams[1];
-        const seqNavians =
-          family === 'evo-up'
-            ? [famA[0], famA[1]]
-            : [famA[0], famA[1], famA[2], famB[0], famB[1]];
-        const answerNavian = family === 'evo-up' ? famA[2] : famB[2];
-        const seq: PatternItem[] = seqNavians.map((navian) => ({ navian }));
-        const answer: PatternItem = { navian: answerNavian };
-        // まぎらわしい選択肢: 同じ系統の前の段階＋別の系統のラスエボ
-        const decoyPool = [
-          ...getEvolutionFamily(answerNavian).filter((n) => n.id !== answerNavian.id),
-          ...fams.slice(2).map((f) => f[2]),
-        ];
-        const decoys = ctx.rng
-          .sample(decoyPool, cfg.choiceCount - 1)
-          .map((navian) => ({ navian }));
-        return {
-          sequence: seq,
-          answer,
-          choices: ctx.rng.shuffle([answer, ...decoys]),
-          ruleHint:
-            family === 'evo-up'
-              ? 'しんかまえ→エボル→ラスエボの じゅんばんだよ！'
-              : 'しんかの じゅんばんが くりかえしているよ！',
-        };
-      }
 
       if (family === 'abab') {
         const [a, b] = ctx.rng.sample(allNavians, 2);
@@ -103,8 +77,8 @@ export const nextNavianGame: MinigameModule = {
         const similar = allNavians.filter(
           (n) =>
             n.id !== answer.navian.id &&
-            (getFamilyId(n) === getFamilyId(answer.navian) ||
-              n.attribute === answer.navian.attribute),
+            (n.features.color === answer.navian.features.color ||
+              n.features.shape === answer.navian.features.shape),
         );
         const decoys = ctx.rng
           .sample(
@@ -252,23 +226,70 @@ export const nextNavianGame: MinigameModule = {
         };
       }
 
-      // color-abc: 3 attributes/colors repeating using distinct Navians of each attribute
-      const attrOrder = ctx.rng.sample(['fire', 'water', 'grass', 'light', 'dark', 'wind'] as const, 3);
-      const byAttr = attrOrder.map((a) =>
-        ctx.rng.shuffle(allNavians.filter((n) => n.attribute === a)),
+      if (family === 'horns-ab') {
+        // Feature rule: horns / no horns alternating with different Navians
+        const horned = ctx.rng.shuffle(allNavians.filter((n) => n.features.hornCount > 0));
+        const noHorn = ctx.rng.shuffle(allNavians.filter((n) => n.features.hornCount === 0));
+        const seq: PatternItem[] = [
+          { navian: horned[0] },
+          { navian: noHorn[0] },
+          { navian: horned[1] },
+          { navian: noHorn[1] },
+        ];
+        const answer: PatternItem = { navian: horned[2] };
+        const decoys = noHorn
+          .slice(2, 2 + cfg.choiceCount - 1)
+          .map((n) => ({ navian: n }));
+        return {
+          sequence: seq,
+          answer,
+          choices: ctx.rng.shuffle([answer, ...decoys]),
+          ruleHint: '「ツノあり・ツノなし」が こうごに ならんでいるよ！',
+        };
+      }
+
+      if (family === 'pattern-ab') {
+        // Feature rule: spots pattern / plain alternating with different Navians
+        const spotted = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === 'spots'));
+        const plain = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === 'plain'));
+        const seq: PatternItem[] = [
+          { navian: spotted[0] },
+          { navian: plain[0] },
+          { navian: spotted[1] },
+          { navian: plain[1] },
+        ];
+        const answer: PatternItem = { navian: spotted[2] };
+        const decoys = plain
+          .slice(2, 2 + cfg.choiceCount - 1)
+          .map((n) => ({ navian: n }));
+        return {
+          sequence: seq,
+          answer,
+          choices: ctx.rng.shuffle([answer, ...decoys]),
+          ruleHint: `「${PATTERN_LABELS.spots}・${PATTERN_LABELS.plain}」が こうごに ならんでいるよ！`,
+        };
+      }
+
+      // color-abc: 3 colors repeating using distinct Navians of each color
+      const colorOrder = ctx.rng.sample(
+        ['red', 'blue', 'green', 'yellow', 'purple', 'pink'] as const,
+        3,
+      );
+      const byColor = colorOrder.map((c) =>
+        ctx.rng.shuffle(allNavians.filter((n) => n.features.color === c)),
       );
       const seq: PatternItem[] = [
-        { navian: byAttr[0][0] },
-        { navian: byAttr[1][0] },
-        { navian: byAttr[2][0] },
-        { navian: byAttr[0][1] },
-        { navian: byAttr[1][1] },
+        { navian: byColor[0][0] },
+        { navian: byColor[1][0] },
+        { navian: byColor[2][0] },
+        { navian: byColor[0][1] },
+        { navian: byColor[1][1] },
       ];
-      const answer: PatternItem = { navian: byAttr[2][1] };
-      const targetAttr = attrOrder[2];
+      const answer: PatternItem = { navian: byColor[2][1] };
+      const targetColor = colorOrder[2];
       const decoys = ctx.rng
         .sample(
-          allNavians.filter((n) => n.attribute !== targetAttr),
+          allNavians.filter((n) => n.features.color !== targetColor),
           cfg.choiceCount - 1,
         )
         .map((n) => ({ navian: n }));
@@ -276,7 +297,7 @@ export const nextNavianGame: MinigameModule = {
         sequence: seq,
         answer,
         choices: ctx.rng.shuffle([answer, ...decoys]),
-        ruleHint: `${COLOR_LABELS[byAttr[0][0].features.color]}・${COLOR_LABELS[byAttr[1][0].features.color]}・${COLOR_LABELS[byAttr[2][0].features.color]}（${ATTR_LABELS[targetAttr].label}）の じゅんばんだよ！`,
+        ruleHint: `${COLOR_LABELS[colorOrder[0]]}・${COLOR_LABELS[colorOrder[1]]}・${COLOR_LABELS[colorOrder[2]]}の じゅんばんだよ！`,
       };
     };
 

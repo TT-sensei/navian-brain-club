@@ -147,7 +147,7 @@ export const GAMES: readonly GameMeta[] = [
     category: 'find',
     title: 'へんしんナビアン',
     subtitle: 'いっしゅんで かわった ぶぶんを あてよう',
-    description: 'ナビアンが へんしん！ いろ・もよう・ツノ・はねの どこが かわったか あてよう！',
+    description: 'ナビアンが へんしん！ いろ・もよう・ツノ・はね・すがたの どこが かわったか あてよう！',
     iconNavianId: 'purun-little-magic-slime-evolved',
     accentColor: '#AE3EC9',
   },
