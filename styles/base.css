@@ -1,0 +1,196 @@
+@font-face {
+  font-family: 'Lilita One';
+  src: url('../assets/fonts/LilitaOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Varela Round';
+  src: url('../assets/fonts/VarelaRound-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #3D2817;
+  --ink-soft: #6B4D35;
+  --cream: #FFFDF7;
+  --cream-warm: #FFF6E5;
+  --border-bold: #3D2817;
+  --shadow-card: 0 6px 0 rgba(61, 40, 23, 0.16);
+  --shadow-btn: 0 4px 0 rgba(61, 40, 23, 0.22);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --font-display: 'Lilita One', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'BIZ UDPGothic', sans-serif;
+  --font-body: 'Varela Round', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'BIZ UDPGothic', 'Meiryo', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #FFF4DC;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-root {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+button:focus-visible {
+  outline: 3px solid #2B8AE8;
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.navian-sprite {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(61, 40, 23, 0.18));
+  transition: transform 0.2s ease;
+}
+
+.navian-sprite.is-silhouette {
+  filter: brightness(0) saturate(100%) opacity(0.72) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+}
+
+.btn-primary {
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FF922B 0%, #F76707 100%);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  border: 3px solid var(--border-bold);
+  box-shadow: var(--shadow-btn);
+  text-shadow: 0 1px 2px rgba(61, 40, 23, 0.35);
+}
+
+.btn-secondary {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  border: 3px solid var(--border-bold);
+  box-shadow: var(--shadow-btn);
+}
+
+.icon-round-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--border-bold);
+  box-shadow: 0 3px 0 rgba(61, 40, 23, 0.2);
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-round-btn.is-small {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+/* Keyframe Animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(10px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  45% { transform: translateX(7px) rotate(2deg); }
+  70% { transform: translateX(-4px); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sparkleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+  }
+}
+
+.anim-pop-in {
+  animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-shake {
+  animation: gentleShake 0.38s ease;
+}
+
+.sparkle-particle {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border-bold);
+  pointer-events: none;
+  z-index: 9999;
+  animation: sparkleFly 0.56s ease-out forwards;
+}
