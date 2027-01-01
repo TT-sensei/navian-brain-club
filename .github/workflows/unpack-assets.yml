@@ -1,5 +1,6 @@
 name: unpack-assets
 on:
+  workflow_dispatch:
   push:
     paths:
       - assets2.zip
