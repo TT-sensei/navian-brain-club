@@ -10,7 +10,7 @@ import type {
 /**
  * NAVIAN CHARACTER REGISTRY (完全独立アセット管理)
  * ---------------------------------------------------------
- * 正規ナビアン12系統×進化3段階（通常・エボル・ラスエボ）の36体。各属性2系統で、ぷるん系はぷるんスライム・森ぷる・サンセットぷるの3系統。
+ * 正規ナビアン24系統×進化3段階（通常・エボル・ラスエボ）の72体。各属性4系統で、ぷるん系はぷるんスライム・森ぷる・サンセットぷるの3系統。
  * 画像はNAVI CHARACTERサイトの素材を同梱したもの（assets/navians/）。
  * 特徴データ（色・形・はね・ツノ・もよう）は絵の見た目に合わせて付けている。
  */
@@ -246,7 +246,7 @@ export const NAVIAN_REGISTRY: readonly NavianCharacter[] = [
     attribute: 'wind',
     image: 'assets/navians/houkiboshi.webp',
     features: {
-      color: 'yellow',
+      color: 'white',
       shape: 'star',
       hasWings: false,
       hornCount: 0,
@@ -261,7 +261,7 @@ export const NAVIAN_REGISTRY: readonly NavianCharacter[] = [
     attribute: 'wind',
     image: 'assets/navians/houkiboshi-evolved.webp',
     features: {
-      color: 'yellow',
+      color: 'white',
       shape: 'star',
       hasWings: false,
       hornCount: 0,
@@ -276,7 +276,7 @@ export const NAVIAN_REGISTRY: readonly NavianCharacter[] = [
     attribute: 'wind',
     image: 'assets/navians/houkiboshi-lastevo.webp',
     features: {
-      color: 'yellow',
+      color: 'white',
       shape: 'star',
       hasWings: false,
       hornCount: 0,
@@ -555,6 +555,546 @@ export const NAVIAN_REGISTRY: readonly NavianCharacter[] = [
     },
     bio: 'はるツバメの ラスエボ。ながい おで そらを きりさく！',
   },
+  {
+    id: 'yuyake-flamingo',
+    name: 'ゆうやけフラミンゴ',
+    attribute: 'fire',
+    image: 'assets/navians/yuyake-flamingo.webp',
+    features: {
+      color: 'pink',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'ゆうやけいろの はねを ひろげる フラミンゴ。',
+  },
+  {
+    id: 'yuyake-flamingo-evolved',
+    name: 'ゆうやけフラミンゴ・エボル',
+    attribute: 'fire',
+    image: 'assets/navians/yuyake-flamingo-evolved.webp',
+    features: {
+      color: 'pink',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: 'ゆうやけフラミンゴの しんかした すがた。はねと おが ながく なったよ。',
+  },
+  {
+    id: 'yuyake-flamingo-lastevo',
+    name: 'ゆうやけフラミンゴ・ラスエボ',
+    attribute: 'fire',
+    image: 'assets/navians/yuyake-flamingo-lastevo.webp',
+    features: {
+      color: 'pink',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: 'ゆうやけフラミンゴの ラスエボ。かんむりと おうぎみたいな はね！',
+  },
+  {
+    id: 'takibin',
+    name: 'タキビン',
+    attribute: 'fire',
+    image: 'assets/navians/takibin.webp',
+    features: {
+      color: 'red',
+      shape: 'triangle',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'small',
+    },
+    bio: 'たき火の ほのおが げんきに もえる タキビン。',
+  },
+  {
+    id: 'takibin-evolved',
+    name: 'タキビン・エボル',
+    attribute: 'fire',
+    image: 'assets/navians/takibin-evolved.webp',
+    features: {
+      color: 'red',
+      shape: 'triangle',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'medium',
+    },
+    bio: 'タキビンの しんかした すがた。うでが たくましく なったよ。',
+  },
+  {
+    id: 'takibin-lastevo',
+    name: 'タキビン・ラスエボ',
+    attribute: 'fire',
+    image: 'assets/navians/takibin-lastevo.webp',
+    features: {
+      color: 'red',
+      shape: 'triangle',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'large',
+    },
+    bio: 'タキビンの ラスエボ。よろいを つけて ほのお もりもり！',
+  },
+  {
+    id: 'mizutama-kappa',
+    name: 'みずたまカッパ',
+    attribute: 'water',
+    image: 'assets/navians/mizutama-kappa.webp',
+    features: {
+      color: 'blue',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'small',
+    },
+    bio: 'あおい からだに みずたまが ついた カッパ。はっぱの ぼうしが じまん。',
+  },
+  {
+    id: 'mizutama-kappa-evolved',
+    name: 'みずたまカッパ・エボル',
+    attribute: 'water',
+    image: 'assets/navians/mizutama-kappa-evolved.webp',
+    features: {
+      color: 'blue',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'medium',
+    },
+    bio: 'みずたまカッパの しんかした すがた。みずしぶきが すごい！',
+  },
+  {
+    id: 'mizutama-kappa-lastevo',
+    name: 'みずたまカッパ・ラスエボ',
+    attribute: 'water',
+    image: 'assets/navians/mizutama-kappa-lastevo.webp',
+    features: {
+      color: 'blue',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'large',
+    },
+    bio: 'みずたまカッパの ラスエボ。はねが はえて なみを とぶよ！',
+  },
+  {
+    id: 'yume-kurage',
+    name: 'ゆめクラゲ',
+    attribute: 'water',
+    image: 'assets/navians/yume-kurage.webp',
+    features: {
+      color: 'purple',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'あたまの なかに つきと ほしが うかぶ クラゲ。',
+  },
+  {
+    id: 'yume-kurage-evolved',
+    name: 'ゆめクラゲ・エボル',
+    attribute: 'water',
+    image: 'assets/navians/yume-kurage-evolved.webp',
+    features: {
+      color: 'purple',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: 'ゆめクラゲの しんかした すがた。まんまるい つきが みえるよ。',
+  },
+  {
+    id: 'yume-kurage-lastevo',
+    name: 'ゆめクラゲ・ラスエボ',
+    attribute: 'water',
+    image: 'assets/navians/yume-kurage-lastevo.webp',
+    features: {
+      color: 'purple',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: 'ゆめクラゲの ラスエボ。ぎんがみたいな かさが ひろがった！',
+  },
+  {
+    id: 'nanahoshi-ladybug',
+    name: 'ほしぼしテントウ',
+    attribute: 'grass',
+    image: 'assets/navians/nanahoshi-ladybug.webp',
+    features: {
+      color: 'red',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'あかい せなかに くろい ほしもようの テントウ。しょっかくが 2ほん。',
+  },
+  {
+    id: 'nanahoshi-ladybug-evolved',
+    name: 'ほしぼしテントウ・エボル',
+    attribute: 'grass',
+    image: 'assets/navians/nanahoshi-ladybug-evolved.webp',
+    features: {
+      color: 'red',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: 'ほしぼしテントウの しんかした すがた。とうめいな はねが はえたよ！',
+  },
+  {
+    id: 'nanahoshi-ladybug-lastevo',
+    name: 'ほしぼしテントウ・ラスエボ',
+    attribute: 'grass',
+    image: 'assets/navians/nanahoshi-ladybug-lastevo.webp',
+    features: {
+      color: 'red',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: 'ほしぼしテントウの ラスエボ。にじいろの はねで きらきら！',
+  },
+  {
+    id: 'sprout-shell-turtle',
+    name: 'スプラウトシェルカメ',
+    attribute: 'grass',
+    image: 'assets/navians/sprout-shell-turtle.webp',
+    features: {
+      color: 'green',
+      shape: 'square',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'small',
+    },
+    bio: 'こうらから おおきな はなが さいた カメ。',
+  },
+  {
+    id: 'sprout-shell-turtle-evolved',
+    name: 'スプラウトシェルカメ・エボル',
+    attribute: 'grass',
+    image: 'assets/navians/sprout-shell-turtle-evolved.webp',
+    features: {
+      color: 'green',
+      shape: 'square',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'medium',
+    },
+    bio: 'スプラウトシェルカメの しんかした すがた。こうらが はっぱで いっぱい！',
+  },
+  {
+    id: 'sprout-shell-turtle-lastevo',
+    name: 'スプラウトシェルカメ・ラスエボ',
+    attribute: 'grass',
+    image: 'assets/navians/sprout-shell-turtle-lastevo.webp',
+    features: {
+      color: 'green',
+      shape: 'square',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'spots',
+      size: 'large',
+    },
+    bio: 'スプラウトシェルカメの ラスエボ。こうらに 木と はなが もりもり！',
+  },
+  {
+    id: 'hikari-butterfly',
+    name: 'ひかりチョウ',
+    attribute: 'light',
+    image: 'assets/navians/hikari-butterfly.webp',
+    features: {
+      color: 'yellow',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'きんいろと みどりの はねが ひかる チョウ。しょっかくが 2ほん。',
+  },
+  {
+    id: 'hikari-butterfly-evolved',
+    name: 'ひかりチョウ・エボル',
+    attribute: 'light',
+    image: 'assets/navians/hikari-butterfly-evolved.webp',
+    features: {
+      color: 'yellow',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: 'ひかりチョウの しんかした すがた。はねに たいようと つきの もよう！',
+  },
+  {
+    id: 'hikari-butterfly-lastevo',
+    name: 'ひかりチョウ・ラスエボ',
+    attribute: 'light',
+    image: 'assets/navians/hikari-butterfly-lastevo.webp',
+    features: {
+      color: 'yellow',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: 'ひかりチョウの ラスエボ。ながい はねで そらを まうよ。',
+  },
+  {
+    id: 'taiyo-meerkat',
+    name: 'たいようミーアキャット',
+    attribute: 'light',
+    image: 'assets/navians/taiyo-meerkat.webp',
+    features: {
+      color: 'yellow',
+      shape: 'star',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'small',
+    },
+    bio: 'せなかに たいようみたいな かざりが ある ミーアキャット。',
+  },
+  {
+    id: 'taiyo-meerkat-evolved',
+    name: 'たいようミーアキャット・エボル',
+    attribute: 'light',
+    image: 'assets/navians/taiyo-meerkat-evolved.webp',
+    features: {
+      color: 'yellow',
+      shape: 'star',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'medium',
+    },
+    bio: 'たいようミーアキャットの しんかした すがた。あかい マフラーが なびくよ。',
+  },
+  {
+    id: 'taiyo-meerkat-lastevo',
+    name: 'たいようミーアキャット・ラスエボ',
+    attribute: 'light',
+    image: 'assets/navians/taiyo-meerkat-lastevo.webp',
+    features: {
+      color: 'yellow',
+      shape: 'star',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'large',
+    },
+    bio: 'たいようミーアキャットの ラスエボ。たいようの ひかりが きらきら！',
+  },
+  {
+    id: 'moon-moth',
+    name: '月夜のモス',
+    attribute: 'dark',
+    image: 'assets/navians/moon-moth.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'むらさきの はねに つきの もようが ある モス。しょっかくが 2ほん。',
+  },
+  {
+    id: 'moon-moth-evolved',
+    name: '月夜のモス・エボル',
+    attribute: 'dark',
+    image: 'assets/navians/moon-moth-evolved.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: '月夜のモスの しんかした すがた。はねの つきが おおきく なったよ。',
+  },
+  {
+    id: 'moon-moth-lastevo',
+    name: '月夜のモス・ラスエボ',
+    attribute: 'dark',
+    image: 'assets/navians/moon-moth-lastevo.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: '月夜のモスの ラスエボ。リボンみたいな おが ながく なった！',
+  },
+  {
+    id: 'yoru-glider',
+    name: 'よるモモンガ',
+    attribute: 'dark',
+    image: 'assets/navians/yoru-glider.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'small',
+    },
+    bio: 'ほしぞらみたいな はねで よるを とぶ モモンガ。みみが 2つ。',
+  },
+  {
+    id: 'yoru-glider-evolved',
+    name: 'よるモモンガ・エボル',
+    attribute: 'dark',
+    image: 'assets/navians/yoru-glider-evolved.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'medium',
+    },
+    bio: 'よるモモンガの しんかした すがた。はねが おおきく ひろがったよ。',
+  },
+  {
+    id: 'yoru-glider-lastevo',
+    name: 'よるモモンガ・ラスエボ',
+    attribute: 'dark',
+    image: 'assets/navians/yoru-glider-lastevo.webp',
+    features: {
+      color: 'purple',
+      shape: 'triangle',
+      hasWings: true,
+      hornCount: 2,
+      pattern: 'star',
+      size: 'large',
+    },
+    bio: 'よるモモンガの ラスエボ。ながれぼしみたいな おで とぶ！',
+  },
+  {
+    id: 'kumo-whale',
+    name: 'くもクジラ',
+    attribute: 'wind',
+    image: 'assets/navians/kumo-whale.webp',
+    features: {
+      color: 'white',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'small',
+    },
+    bio: 'しろい くもの からだに にじが かかった クジラ。',
+  },
+  {
+    id: 'kumo-whale-evolved',
+    name: 'くもクジラ・エボル',
+    attribute: 'wind',
+    image: 'assets/navians/kumo-whale-evolved.webp',
+    features: {
+      color: 'white',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'medium',
+    },
+    bio: 'くもクジラの しんかした すがた。くもの はねが はえたよ！',
+  },
+  {
+    id: 'kumo-whale-lastevo',
+    name: 'くもクジラ・ラスエボ',
+    attribute: 'wind',
+    image: 'assets/navians/kumo-whale-lastevo.webp',
+    features: {
+      color: 'white',
+      shape: 'round',
+      hasWings: true,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'large',
+    },
+    bio: 'くもクジラの ラスエボ。おおきな にじと きんの かざり！',
+  },
+  {
+    id: 'kumofuwa',
+    name: 'クモフワ',
+    attribute: 'wind',
+    image: 'assets/navians/kumofuwa.webp',
+    features: {
+      color: 'green',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'small',
+    },
+    bio: 'みどりがかった しろい くもの クモフワ。ふわふわ ねむそう。',
+  },
+  {
+    id: 'kumofuwa-evolved',
+    name: 'クモフワ・エボル',
+    attribute: 'wind',
+    image: 'assets/navians/kumofuwa-evolved.webp',
+    features: {
+      color: 'green',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'medium',
+    },
+    bio: 'クモフワの しんかした すがた。リボンを つけて ながく なったよ。',
+  },
+  {
+    id: 'kumofuwa-lastevo',
+    name: 'クモフワ・ラスエボ',
+    attribute: 'wind',
+    image: 'assets/navians/kumofuwa-lastevo.webp',
+    features: {
+      color: 'green',
+      shape: 'round',
+      hasWings: false,
+      hornCount: 0,
+      pattern: 'plain',
+      size: 'large',
+    },
+    bio: 'クモフワの ラスエボ。ピンクのリボンと にじの ベッド！',
+  },
 ];
 
 export const ATTR_LABELS: Record<NavianAttribute, { label: string; color: string; bg: string }> = {
@@ -573,6 +1113,7 @@ export const COLOR_LABELS: Record<NavianColor, string> = {
   yellow: 'きいろい',
   purple: 'むらさきの',
   pink: 'ピンクの',
+  white: 'しろい',
 };
 
 export const SHAPE_LABELS: Record<NavianShape, string> = {
@@ -678,3 +1219,127 @@ export function preloadNavianImages(): void {
     preloadedImages.push(img);
   }
 }
+
+/**
+ * へんしんナビアン用: 系統ごとに「進化で絵のどこが変わるか」を
+ * 実際に絵を見て記録したもの。飾りを足さず、絵同士の違いそのものを問題にする。
+ * changed = その段階で実際に変わって見える部分
+ * unchanged = 変わっていないことが絵で分かる部分（不正解の選択肢に使う）
+ */
+export type EvolutionChangeTag =
+  | 'wings-grew'
+  | 'wings-bigger'
+  | 'color-changed'
+  | 'pattern-changed'
+  | 'horns-grew'
+  | 'horns-bigger'
+  | 'tail-longer'
+  | 'ears-bigger'
+  | 'head-decor'
+  | 'decor-more'
+  | 'flower-more'
+  | 'bigger';
+
+export interface EvolutionChangeInfo {
+  changed: readonly EvolutionChangeTag[];
+  unchanged: readonly EvolutionChangeTag[];
+}
+
+export const EVOLUTION_CHANGES: Record<string, readonly [EvolutionChangeInfo, EvolutionChangeInfo]> = {
+  'hinoko-ember-newt': [
+    { changed: ['horns-bigger', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+    { changed: ['color-changed', 'bigger', 'tail-longer'], unchanged: ['wings-grew', 'ears-bigger', 'pattern-changed'] },
+  ],
+  'purun-little-magic-slime': [
+    { changed: ['wings-grew', 'bigger'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['wings-bigger', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+  ],
+  'happa-squirrel-leafy': [
+    { changed: ['decor-more', 'ears-bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['horns-grew', 'flower-more', 'decor-more'], unchanged: ['wings-grew', 'color-changed', 'pattern-changed'] },
+  ],
+  'lantern-firefly': [
+    { changed: ['wings-bigger', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['decor-more', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'tail-longer'] },
+  ],
+  'komorin-little-night-bat': [
+    { changed: ['wings-bigger', 'head-decor'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+    { changed: ['pattern-changed', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+  ],
+  houkiboshi: [
+    { changed: ['head-decor', 'tail-longer'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['color-changed', 'decor-more'], unchanged: ['wings-grew', 'horns-grew', 'ears-bigger'] },
+  ],
+  'forest-puru': [
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['horns-grew', 'flower-more'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+  ],
+  'sunset-puru': [
+    { changed: ['wings-grew', 'bigger'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['wings-bigger', 'color-changed', 'decor-more'], unchanged: ['horns-grew', 'ears-bigger', 'pattern-changed'] },
+  ],
+  'coral-bubble-crab': [
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'pattern-changed'] },
+  ],
+  'rainbow-shell-snail': [
+    { changed: ['bigger', 'decor-more'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+    { changed: ['bigger', 'flower-more'], unchanged: ['wings-grew', 'color-changed', 'pattern-changed'] },
+  ],
+  kasaneko: [
+    { changed: ['wings-grew', 'ears-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+    { changed: ['color-changed', 'decor-more'], unchanged: ['horns-grew', 'ears-bigger', 'tail-longer'] },
+  ],
+  'haru-swallow': [
+    { changed: ['head-decor', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+    { changed: ['tail-longer', 'flower-more', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+  ],
+  'yuyake-flamingo': [
+    { changed: ['wings-bigger', 'tail-longer'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['head-decor', 'decor-more', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+  ],
+  takibin: [
+    { changed: ['bigger', 'decor-more'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+  ],
+  'mizutama-kappa': [
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['wings-grew', 'head-decor', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+  ],
+  'yume-kurage': [
+    { changed: ['decor-more', 'tail-longer'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['bigger', 'pattern-changed', 'decor-more'], unchanged: ['wings-grew', 'horns-grew', 'ears-bigger'] },
+  ],
+  'nanahoshi-ladybug': [
+    { changed: ['wings-grew', 'pattern-changed', 'head-decor'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['wings-bigger', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'tail-longer'] },
+  ],
+  'sprout-shell-turtle': [
+    { changed: ['flower-more', 'decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['flower-more', 'bigger', 'decor-more'], unchanged: ['wings-grew', 'color-changed', 'ears-bigger'] },
+  ],
+  'hikari-butterfly': [
+    { changed: ['pattern-changed', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['tail-longer', 'decor-more', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+  ],
+  'taiyo-meerkat': [
+    { changed: ['decor-more', 'bigger'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['decor-more', 'tail-longer'], unchanged: ['wings-grew', 'color-changed', 'pattern-changed'] },
+  ],
+  'moon-moth': [
+    { changed: ['wings-bigger', 'pattern-changed'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['tail-longer', 'decor-more', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+  ],
+  'yoru-glider': [
+    { changed: ['wings-bigger', 'tail-longer'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+    { changed: ['wings-bigger', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+  ],
+  'kumo-whale': [
+    { changed: ['wings-grew', 'decor-more'], unchanged: ['color-changed', 'horns-grew', 'ears-bigger'] },
+    { changed: ['decor-more', 'bigger', 'wings-bigger'], unchanged: ['color-changed', 'horns-grew', 'pattern-changed'] },
+  ],
+  kumofuwa: [
+    { changed: ['head-decor', 'tail-longer'], unchanged: ['wings-grew', 'color-changed', 'horns-grew'] },
+    { changed: ['decor-more', 'color-changed', 'bigger'], unchanged: ['wings-grew', 'horns-grew', 'ears-bigger'] },
+  ],
+};

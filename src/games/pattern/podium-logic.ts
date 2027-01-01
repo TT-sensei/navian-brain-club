@@ -48,6 +48,7 @@ const COLOR_CHIP: Record<NavianColor, { bg: string; accent: string }> = {
   yellow: { bg: '#FFF2C2', accent: '#E5B83E' },
   purple: { bg: '#EFE0FF', accent: '#7B5EA7' },
   pink: { bg: '#FFE0EC', accent: '#E56B9F' },
+  white: { bg: '#F1F3F5', accent: '#868E96' },
 };
 
 /** Generate all permutations of [0 .. n-1]. For n <= 5, n! <= 120. */

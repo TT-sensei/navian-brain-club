@@ -36,6 +36,21 @@ const RULES: readonly RuleSpec[] = [
   { id: 'color-yellow', label: COLOR_LABELS.yellow, test: (n) => n.features.color === 'yellow' },
   { id: 'color-purple', label: COLOR_LABELS.purple, test: (n) => n.features.color === 'purple' },
   { id: 'color-pink', label: COLOR_LABELS.pink, test: (n) => n.features.color === 'pink' },
+  { id: 'color-white', label: COLOR_LABELS.white, test: (n) => n.features.color === 'white' },
+];
+
+// じょうきゅう以上: 2つの見た目を組み合わせたルール
+const COMPOUND_RULES: readonly RuleSpec[] = [
+  { id: 'wings-horns', label: 'はねがあって、ツノがある', test: (n) => n.features.hasWings && n.features.hornCount > 0 },
+  { id: 'wings-nohorns', label: 'はねがあって、ツノがない', test: (n) => n.features.hasWings && n.features.hornCount === 0 },
+  { id: 'nowings-horns', label: 'はねがなくて、ツノがある', test: (n) => !n.features.hasWings && n.features.hornCount > 0 },
+  { id: 'round-wings', label: 'まるい形で、はねがある', test: (n) => n.features.shape === 'round' && n.features.hasWings },
+  { id: 'triangle-wings', label: 'さんかくの形で、はねがある', test: (n) => n.features.shape === 'triangle' && n.features.hasWings },
+  { id: 'starpat-wings', label: 'ほしもようで、はねがある', test: (n) => n.features.pattern === 'star' && n.features.hasWings },
+  { id: 'spots-nowings', label: 'みずたまもようで、はねがない', test: (n) => n.features.pattern === 'spots' && !n.features.hasWings },
+  { id: 'white-wings', label: 'しろくて、はねがある', test: (n) => n.features.color === 'white' && n.features.hasWings },
+  { id: 'purple-wings', label: 'むらさきで、はねがある', test: (n) => n.features.color === 'purple' && n.features.hasWings },
+  { id: 'pink-nowings', label: 'ピンクで、はねがない', test: (n) => n.features.color === 'pink' && !n.features.hasWings },
 ];
 
 /**
@@ -55,8 +70,10 @@ export const oddOneOutGame: MinigameModule = {
     let streak = 0;
     let maxStreak = 0;
 
+    const activeRules = cfg.tier >= 3 ? [...RULES, ...COMPOUND_RULES] : RULES;
+
     const hasCompetingOddOne = (cards: NavianCharacter[], oddId: string): boolean => {
-      for (const r of RULES) {
+      for (const r of activeRules) {
         const matching = cards.filter(r.test);
         const nonMatching = cards.filter((c) => !r.test(c));
         if (nonMatching.length === 1 && nonMatching[0].id !== oddId) return true;
@@ -72,7 +89,7 @@ export const oddOneOutGame: MinigameModule = {
     } => {
       const targetCount = cfg.cardCount;
 
-      const eligibleRules = RULES.filter((r) => {
+      const eligibleRules = activeRules.filter((r) => {
         const matches = allNavians.filter(r.test);
         const nonMatches = allNavians.filter((n) => !r.test(n));
         return matches.length >= targetCount - 1 && nonMatches.length >= 1;

@@ -1,5 +1,5 @@
 export type NavianAttribute = 'fire' | 'water' | 'grass' | 'light' | 'dark' | 'wind';
-export type NavianColor = 'red' | 'blue' | 'green' | 'yellow' | 'purple' | 'pink';
+export type NavianColor = 'red' | 'blue' | 'green' | 'yellow' | 'purple' | 'pink' | 'white';
 export type NavianShape = 'round' | 'square' | 'triangle' | 'star';
 export type NavianPattern = 'plain' | 'stripes' | 'spots' | 'star';
 export type NavianSize = 'small' | 'medium' | 'large';

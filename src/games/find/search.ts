@@ -32,6 +32,7 @@ const SIMPLE_PROMPTS: readonly SearchPrompt[] = [
   { promptText: `${COLOR_LABELS.yellow} ナビアン`, test: (n) => n.features.color === 'yellow' },
   { promptText: `${COLOR_LABELS.purple} ナビアン`, test: (n) => n.features.color === 'purple' },
   { promptText: `${COLOR_LABELS.pink} ナビアン`, test: (n) => n.features.color === 'pink' },
+  { promptText: `${COLOR_LABELS.white} ナビアン`, test: (n) => n.features.color === 'white' },
   { promptText: `${SHAPE_LABELS.square}の ナビアン`, test: (n) => n.features.shape === 'square' },
   { promptText: 'ツノのない ナビアン', test: (n) => n.features.hornCount === 0 },
   { promptText: `${PATTERN_LABELS.plain}の ナビアン`, test: (n) => n.features.pattern === 'plain' },
@@ -87,6 +88,26 @@ const COMPOUND_PROMPTS: readonly SearchPrompt[] = [
   {
     promptText: 'きいろくて、ツノがある ナビアン',
     test: (n) => n.features.color === 'yellow' && n.features.hornCount > 0,
+  },
+  {
+    promptText: 'しろくて、はねがある ナビアン',
+    test: (n) => n.features.color === 'white' && n.features.hasWings,
+  },
+  {
+    promptText: 'まるい形で、ほしもようの ナビアン',
+    test: (n) => n.features.shape === 'round' && n.features.pattern === 'star',
+  },
+  {
+    promptText: 'さんかくの形で、ツノが 2ほんある ナビアン',
+    test: (n) => n.features.shape === 'triangle' && n.features.hornCount === 2,
+  },
+  {
+    promptText: 'あかくて、はねがある ナビアン',
+    test: (n) => n.features.color === 'red' && n.features.hasWings,
+  },
+  {
+    promptText: 'みどりで、はねがない ナビアン',
+    test: (n) => n.features.color === 'green' && !n.features.hasWings,
   },
 ];
 

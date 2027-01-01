@@ -1,5 +1,11 @@
 import { DIFFICULTY_CONFIGS } from '../../core/difficulty';
-import { createNavianImg, getAllNavians, getEvolutionFamily, getEvolutionStage } from '../../data/navian-data';
+import {
+  createNavianImg,
+  getAllNavians,
+  getEvolutionFamily,
+  getEvolutionStage,
+  getFamilyId,
+} from '../../data/navian-data';
 import type { NavianCharacter } from '../../types';
 import { createBanner, spawnSparkles, TimerBag, type MinigameContext, type MinigameModule } from '../base';
 
@@ -100,17 +106,39 @@ export const changedGame: MinigameModule = {
         }
 
         if ((kind === 'swap' || kind === 'evolve') && unusedCursor < unused.length) {
-          const similarIdx = unused.findIndex(
-            (u, i) =>
-              i >= unusedCursor &&
-              slot.navian &&
-              (u.features.color === slot.navian.features.color ||
-                u.features.shape === slot.navian.features.shape),
-          );
-          if (similarIdx > unusedCursor) {
-            [unused[unusedCursor], unused[similarIdx]] = [unused[similarIdx], unused[unusedCursor]];
+          // 入れ替え先は「似ているけど違う子」にして見比べを楽しくする。
+          // 似ている度合い（色・形・はね・ツノ・もようの一致数）で並べ、
+          // 難易度が上がるほど似た子を選ぶ。同じ系統の別段階は「すがたがかわった」
+          // と紛れるので入れ替え先にはしない。
+          const orig = slot.navian;
+          const similarity = (u: NavianCharacter): number => {
+            if (!orig) return 0;
+            let score = 0;
+            if (u.features.color === orig.features.color) score += 2;
+            if (u.features.shape === orig.features.shape) score += 2;
+            if (u.features.hasWings === orig.features.hasWings) score += 1;
+            if (u.features.hornCount === orig.features.hornCount) score += 1;
+            if (u.features.pattern === orig.features.pattern) score += 1;
+            return score;
+          };
+          const rest = unused
+            .slice(unusedCursor)
+            .filter((u) => !orig || getFamilyId(u) !== getFamilyId(orig))
+            .sort((a, b) => similarity(b) - similarity(a));
+          // しょきゅうは似ていない子（分かりやすい）、上ほど似た子を選ぶ
+          const pool =
+            ctx.difficulty === 'BEGINNER'
+              ? rest.slice(Math.floor(rest.length / 2))
+              : ctx.difficulty === 'NORMAL'
+                ? rest.slice(0, Math.max(1, Math.floor(rest.length / 4)))
+                : rest.slice(0, Math.min(6, rest.length));
+          const replacement =
+            pool.length > 0 ? ctx.rng.pick(pool) : unused[unusedCursor];
+          const repIdx = unused.indexOf(replacement, unusedCursor);
+          if (repIdx > unusedCursor) {
+            [unused[unusedCursor], unused[repIdx]] = [unused[repIdx], unused[unusedCursor]];
           }
-          const replacement = unused[unusedCursor++];
+          unusedCursor++;
           ctx.onNavianSeen(replacement.id);
           slot.navian = replacement;
           slot.changed = true;

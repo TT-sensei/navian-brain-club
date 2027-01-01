@@ -203,26 +203,34 @@ export const nextNavianGame: MinigameModule = {
       }
 
       if (family === 'shape-ab') {
-        // Round / Triangle alternating using distinct Navians
-        const rounds = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape === 'round'));
-        const tris = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape === 'triangle'));
-        const nonRounds = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape !== 'round'));
+        // 2つの形が交互に並ぶ（形の組み合わせは毎回変わる）
+        const shapePairs = [
+          ['round', 'triangle'],
+          ['round', 'square'],
+          ['triangle', 'star'],
+          ['round', 'star'],
+          ['square', 'triangle'],
+        ] as const;
+        const [shapeA, shapeB] = ctx.rng.pick(shapePairs);
+        const groupA = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape === shapeA));
+        const groupB = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape === shapeB));
+        const nonA = ctx.rng.shuffle(allNavians.filter((n) => n.features.shape !== shapeA));
         const seq: PatternItem[] = [
-          { navian: rounds[0] },
-          { navian: tris[0] },
-          { navian: rounds[1] },
-          { navian: tris[1] },
+          { navian: groupA[0] },
+          { navian: groupB[0] },
+          { navian: groupA[1] },
+          { navian: groupB[1] },
         ];
-        const answer: PatternItem = { navian: rounds[2] };
-        const decoys = nonRounds
-          .filter((n) => n.id !== tris[0].id && n.id !== tris[1].id)
+        const answer: PatternItem = { navian: groupA[2] };
+        const decoys = nonA
+          .filter((n) => n.id !== groupB[0].id && n.id !== groupB[1].id)
           .slice(0, cfg.choiceCount - 1)
           .map((n) => ({ navian: n }));
         return {
           sequence: seq,
           answer,
           choices: ctx.rng.shuffle([answer, ...decoys]),
-          ruleHint: `「${SHAPE_LABELS.round}・${SHAPE_LABELS.triangle}」が こうごに ならんでいるよ！`,
+          ruleHint: `「${SHAPE_LABELS[shapeA]}・${SHAPE_LABELS[shapeB]}」が こうごに ならんでいるよ！`,
         };
       }
 
@@ -249,30 +257,38 @@ export const nextNavianGame: MinigameModule = {
       }
 
       if (family === 'pattern-ab') {
-        // Feature rule: spots pattern / plain alternating with different Navians
-        const spotted = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === 'spots'));
-        const plain = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === 'plain'));
+        // 2つのもようが交互に並ぶ（もようの組み合わせは毎回変わる）
+        const patternPairs = [
+          ['spots', 'plain'],
+          ['star', 'plain'],
+          ['stripes', 'spots'],
+          ['star', 'spots'],
+          ['stripes', 'plain'],
+        ] as const;
+        const [patA, patB] = ctx.rng.pick(patternPairs);
+        const groupA = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === patA));
+        const groupB = ctx.rng.shuffle(allNavians.filter((n) => n.features.pattern === patB));
         const seq: PatternItem[] = [
-          { navian: spotted[0] },
-          { navian: plain[0] },
-          { navian: spotted[1] },
-          { navian: plain[1] },
+          { navian: groupA[0] },
+          { navian: groupB[0] },
+          { navian: groupA[1] },
+          { navian: groupB[1] },
         ];
-        const answer: PatternItem = { navian: spotted[2] };
-        const decoys = plain
+        const answer: PatternItem = { navian: groupA[2] };
+        const decoys = groupB
           .slice(2, 2 + cfg.choiceCount - 1)
           .map((n) => ({ navian: n }));
         return {
           sequence: seq,
           answer,
           choices: ctx.rng.shuffle([answer, ...decoys]),
-          ruleHint: `「${PATTERN_LABELS.spots}・${PATTERN_LABELS.plain}」が こうごに ならんでいるよ！`,
+          ruleHint: `「${PATTERN_LABELS[patA]}・${PATTERN_LABELS[patB]}」が こうごに ならんでいるよ！`,
         };
       }
 
       // color-abc: 3 colors repeating using distinct Navians of each color
       const colorOrder = ctx.rng.sample(
-        ['red', 'blue', 'green', 'yellow', 'purple', 'pink'] as const,
+        ['red', 'blue', 'green', 'yellow', 'purple', 'pink', 'white'] as const,
         3,
       );
       const byColor = colorOrder.map((c) =>

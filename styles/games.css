@@ -1702,25 +1702,9 @@
   transition: transform 0.3s ease;
 }
 
-.tf-navian-box.size-big {
-  transform: scale(1.24);
-}
-
-.tf-navian-box.size-small {
-  transform: scale(0.64);
-}
-
 .tf-navian-box.is-mini {
   width: clamp(104px, 19vh, 146px);
   height: clamp(104px, 19vh, 146px);
-}
-
-.tf-navian-box.is-mini.size-big {
-  transform: scale(1.16);
-}
-
-.tf-navian-box.is-mini.size-small {
-  transform: scale(0.7);
 }
 
 .tf-navian-img {
@@ -1728,35 +1712,6 @@
   z-index: 2;
   width: 82%;
   height: 82%;
-}
-
-.tf-overlay {
-  position: absolute;
-  pointer-events: none;
-}
-
-.tf-wings {
-  z-index: 1;
-  width: 118%;
-  height: auto;
-  top: 24%;
-  left: -9%;
-}
-
-.tf-horns {
-  z-index: 3;
-  width: 68%;
-  height: auto;
-  top: -10%;
-  left: 16%;
-}
-
-.tf-pattern {
-  z-index: 3;
-  width: 42%;
-  height: auto;
-  bottom: 9%;
-  left: 29%;
 }
 
 .tf-flash-curtain {
