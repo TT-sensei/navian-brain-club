@@ -705,7 +705,7 @@ class NavianBrainClubApp {
       <div class="daily-game-title">${todayGame.title}</div>
       <div class="daily-game-desc">${todayGame.description}</div>
       <div class="daily-status ${doneToday ? 'is-done' : ''}">
-        ${doneToday ? '✅ きょうの チャレンジ クリアずみ！（なんどでも ちょうせんできるよ）' : '🌟 みんなとおなじ 本日限定もんだいに チャレンジ！'}
+        ${doneToday ? '✅ きょうの チャレンジ クリアずみ！（なんどでも ちょうせんできるよ）' : '🌟 なんいどごとに みんなとおなじ 本日限定もんだいに チャレンジ！'}
       </div>
     `;
     card.prepend(mascot);
