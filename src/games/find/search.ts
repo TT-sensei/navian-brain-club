@@ -628,11 +628,14 @@ export const searchGame: MinigameModule = {
       const plainDecoys = decoyPool.filter((n) => getFamilyId(n) !== getFamilyId(target));
       const decoyCount = Math.max(0, cfg.totalCount - targetCount);
       const similarCount =
-        ctx.difficulty === 'ADVANCED' ? Math.min(1, decoyCount) :
-        ctx.difficulty === 'MASTER' ? Math.min(2, decoyCount) : 0;
+        ctx.difficulty === 'NORMAL' ? Math.min(1, decoyCount) :
+        ctx.difficulty === 'ADVANCED' || ctx.difficulty === 'MASTER'
+          ? Math.min(2, decoyCount)
+          : 0;
+      const chosenSimilar = ctx.rng.sample(similarDecoys, similarCount);
       const chosenDecoys = [
-        ...ctx.rng.sample(similarDecoys, similarCount),
-        ...ctx.rng.sample(plainDecoys, decoyCount - similarCount),
+        ...chosenSimilar,
+        ...ctx.rng.sample(plainDecoys, decoyCount - chosenSimilar.length),
       ];
       // 見本の子を targetCount たい、ほかの子を decoyCount たい
       const board: Array<{ navian: NavianCharacter; isTarget: boolean }> = ctx.rng.shuffle([
